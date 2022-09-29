@@ -31287,22 +31287,22 @@ ej_get_new_vpnc_index(int eid, webs_t wp, int argc, char **argv)
 	return 0;
 }
 
-static int
-_is_wgc_connected(int unit)
+int
+is_wgc_connected(int unit)
 {
 	char ifname[8] = {0};
 	char buf[512] = {0};
 	char filename[32] = {0};
 
 	snprintf(ifname, sizeof(ifname), "wgc%d", unit);
-	snprintf(filename, sizeof(filename), "/etc/wg/wgc%d_status", unit);
-	snprintf(buf, sizeof(buf), "wg show %s |grep handshake > %s 2>&1", ifname, filename);
+	snprintf(filename, sizeof(filename), "/etc/wg/%s_status", ifname);
+	snprintf(buf, sizeof(buf), "mkdir -m 0700 -p /etc/wg && wg show %s |grep handshake > %s 2>&1", ifname, filename);
 	system(buf);
 
 	memset(buf, 0 , sizeof(buf));
-	if (f_read_string(filename, buf, sizeof(buf))) {
+	if (f_read_string(filename, buf, sizeof(buf)) > 0) {
 		char *p = strstr(buf, "sec:");
-		unsigned long long t = (p) ? strtoull (p + 4, NULL, 0) : 0;
+		unsigned long long t = (p) ? strtoull (p + 4, NULL, 0) : 999;
 		if (strstr(buf, "Now"))
 			return 1;
 		else if (t <= 180)
@@ -31379,7 +31379,7 @@ ej_get_vpnc_status(int eid, webs_t wp, int argc, char **argv)
 			}
 			else if(prof[i].protocol == VPNC_PROTO_WG)
 			{
-				if (_is_wgc_connected(prof[i].config.wg.wg_idx))
+				if (is_wgc_connected(prof[i].config.wg.wg_idx))
 					state_t = 2;
 				else
 					state_t = 1;

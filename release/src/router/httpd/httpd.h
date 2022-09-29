@@ -450,6 +450,9 @@ extern int ej_lan_leases(int eid, webs_t wp, int argc, char_t **argv);
 extern int get_nat_vserver_table(int eid, webs_t wp, int argc, char_t **argv);
 extern int ej_route_table(int eid, webs_t wp, int argc, char_t **argv);
 extern void copy_index_to_unindex(char *prefix, int unit, int subunit);
+#ifdef RTCONFIG_WIREGUARD
+extern int is_wgc_connected(int unit);
+#endif
 extern void json_unescape(char *s);
 extern void decode_json_buffer(char *query);
 extern void logmessage(char *logheader, char *fmt, ...);
