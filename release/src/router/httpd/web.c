@@ -32682,6 +32682,84 @@ static int ej_get_wgsc_parameter(int eid, webs_t wp, int argc, char **argv)
 	copy_index_to_unindex("wgsc_", s_unit, c_unit);
 	return (websWrite(wp,"%s",""));
 }
+
+static int ej_get_wgsc_status(int eid, webs_t wp, int argc, char **argv)
+{
+	int s_unit = nvram_get_int("wgs_unit");
+	char ifname[IFNAMSIZ] = {0};
+	char path[64] = {0};
+	char buf[128] = {0};
+	FILE* fp;
+	int c_unit;
+	char nv[16];
+	json_object *root = json_object_new_object();
+	json_object *client_status = json_object_new_array();
+	int ret;
+
+	if (!root)
+		return -1;
+	if (!client_status) {
+		json_object_put(root);
+		return -1;
+	}
+	else {
+		json_object_object_add(root, "client_status", client_status);
+	}
+
+	snprintf(ifname, sizeof(ifname), "wgs%d", s_unit);
+	snprintf(path, sizeof(path), "/etc/wg/%s.log", ifname);
+	snprintf(buf, sizeof(buf), "wg show %s > %s 2>&1", ifname, path);
+	system(buf);
+	sync();
+	fp = fopen(path, "r");
+	if (fp) {
+wgsc_status_loop:
+		while (fgets(buf, sizeof(buf), fp)) {
+			if (strncmp(buf, "peer", 4))
+				continue;
+			else {
+				trimNL(buf);
+				for (c_unit = 1; c_unit <= 10; c_unit++) {
+					snprintf(nv, sizeof(nv), "wgs%d_c%d_pub", s_unit, c_unit);
+					if (strcmp(buf+6, nvram_safe_get(nv)))
+						continue;
+					else {
+						// client found
+						int status = 0;
+						json_object *client_array_obj = json_object_new_object();
+						while (fgets(buf, sizeof(buf), fp)) {
+							if (!strncmp(buf, "  latest handshake", 18)) {
+								char *p = strstr(buf, "sec:");
+								unsigned long long t = (p) ? strtoull (p + 4, NULL, 0) : 0;
+								if (strstr(buf, "Now"))
+									status = 1;
+								else if (t && t <= 180)
+									status = 1;
+								else
+									status = 0;
+								break;
+							}
+							else if (strlen(buf) < 3)
+								break;
+						}
+						if (client_array_obj) {
+							json_object_object_add(client_array_obj, "pub", json_object_new_string(nvram_safe_get(nv)));
+							json_object_object_add(client_array_obj, "index", json_object_new_int(c_unit));
+							json_object_object_add(client_array_obj, "status", json_object_new_int(status));
+							json_object_array_add(client_status, client_array_obj);
+						}
+						goto wgsc_status_loop;
+					}
+				}
+			}
+		}
+		fclose(fp);
+	}
+
+	ret = websWrite(wp, "%s\n", json_object_to_json_string(root));
+	json_object_put(root);
+	return (ret);
+}
 #endif
 
 #ifdef RTCONFIG_SOFTWIRE46
@@ -33534,6 +33612,7 @@ struct ej_handler ej_handlers[] = {
 	{ "get_wgs_parameter", ej_get_wgs_parameter},
 	{ "get_wgsc_parameter", ej_get_wgsc_parameter},
 	{ "get_wgc_parameter", ej_get_wgc_parameter},
+	{ "get_wgsc_status", ej_get_wgsc_status},
 #endif
 #ifdef RTCONFIG_SOFTWIRE46
 	{ "chk_s46_port_range", ej_chk_s46_port_range},
