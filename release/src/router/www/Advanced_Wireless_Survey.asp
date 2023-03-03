@@ -179,7 +179,9 @@ function showSiteTable(){
 
 				//ssid
 				ssid_str = htmlEnDeCode.htmlEncode(decodeURIComponent(aplist[i][1]));
-				htmlCode += '<td id="ssid" onclick="oui_query_full_vendor(\'' + aplist[i][6].toUpperCase() +'\');overlib_str_tmp=\''+ overlib_str +'\';return overlib(\''+ overlib_str +'\');" onmouseout="nd();" style="cursor:pointer; text-decoration:underline;">' + ssid_str + '</td>';
+				if (ssid_str == "")
+					ssid_str = '<span style="font-style:italic;">[hidden]</span>';
+				htmlCode += '<td id="ssid" onclick="oui_query_full_vendor(\'' + aplist[i][6].toUpperCase() +'\');overlib_str_tmp=\''+ overlib_str +'\';return overlib(\''+ overlib_str +'\');" onmouseout="nd();" style="cursor:pointer; text-align:left; padding-left: 14px;">' + ssid_str + '</td>';
 
 				// channel
 				htmlCode += '<td width="15%" style="text-align:center;">' + aplist[i][2] + ' (' + aplist[i][7] + ')</td>';
@@ -193,9 +195,9 @@ function showSiteTable(){
 					htmlCode += '<td width="27%">' + aplist[i][3] +' (' + aplist[i][4] + ')</td>';
 				// band
 				if(aplist[i][0] == "2G")
-					htmlCode += '<td width="10%" style="text-align:center;">2.4GHz</td>';
+					htmlCode += '<td width="10%" style="text-align:center;">2.4 GHz</td>';
 				else
-					htmlCode += '<td width="10%" style="text-align:center;">5GHz</td>';
+					htmlCode += '<td width="10%" style="text-align:center;">5 GHz</td>';
 
 				// signal
 				htmlCode += '<td width="10%" style="text-align:center;"><span title="' + aplist[i][5] + '%"><div style="margin-left:13px;" id="radio_'+ Math.ceil(aplist[i][5]/25) +'"></div></span></td></tr>';
