@@ -2649,13 +2649,19 @@ function handleAiMeshBackhaul(value){
 
 function handleFhConnectionHint(value){
 	if(value){
-		document.querySelector('#fh_ap_enabled').value = '0';
+		if(document.querySelector('#fh_ap_enabled')){
+			document.querySelector('#fh_ap_enabled').value = '0';
+		}
+		
 		if(unii4Support){
 			document.querySelector('#acs_unii4_checkbox').checked =  false;
 		}
 	}
 	else{
-		document.querySelector('#fh_ap_enabled').value = '0';
+		if(document.querySelector('#fh_ap_enabled')){
+			document.querySelector('#fh_ap_enabled').value = '0';
+		}
+		
 		if(unii4Support){
 			document.querySelector('#acs_unii4_checkbox').checked =  true;
 		}
