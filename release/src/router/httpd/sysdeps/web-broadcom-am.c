@@ -256,6 +256,12 @@ dump_bss_info_array(int eid, webs_t wp, int argc, char_t **argv, wl_bss_info_t *
 	retval += websWrite(wp, "\"%s\",", wf_chspec_ntoa(dtohchanspec(bi->chanspec), chspec_str));
 	retval += websWrite(wp, "\"%s\",", wl_ether_etoa(&bi->BSSID));
 
+#if defined(RTCONFIG_HND_ROUTER_AX_675X) || defined(RTCONFIG_BCM_502L07P2) || defined(RTCONFIG_HND_ROUTER_AX_6756) || defined(RTCONFIG_HND_ROUTER_BE_4916)
+	retval += websWrite(wp, "\"%d\",", bi->qbss_chan_util * 100 / (uint8)WLC_QBSS_LOAD_CHAN_FREE_MAX);
+#else
+	retval += websWrite(wp, "\"-1\",");
+#endif
+
 	return retval;
 }
 
@@ -282,7 +288,7 @@ wl_status_array(int eid, webs_t wp, int argc, char_t **argv, int unit)
 		/* The adapter is associated. */
 		*(uint32*)buf = htod32(WLC_IOCTL_MAXLEN);
 		if ((ret = wl_ioctl(name, WLC_GET_BSS_INFO, buf, WLC_IOCTL_MAXLEN)) < 0) {
-			retval += websWrite(wp, "\"?\",\"?\",\"?\",\"?\",\"?\",\"?\",");
+			retval += websWrite(wp, "\"?\",\"?\",\"?\",\"?\",\"?\",\"?\",\"-1\",");
 			return retval;
 		}
 #ifdef RTCONFIG_HND_ROUTER_AX
@@ -295,12 +301,12 @@ wl_status_array(int eid, webs_t wp, int argc, char_t **argv, int unit)
 		    dtoh32(bi->version) == LEGACY_WL_BSS_INFO_VERSION)
 			retval += dump_bss_info_array(eid, wp, argc, argv, bi);
 		else
-			retval += websWrite(wp, "\"<error>\",\"\",\"\",\"\",\"\",\"\",");
+			retval += websWrite(wp, "\"<error>\",\"\",\"\",\"\",\"\",\"\",\"-1\",");
 	} else {
 		retval += websWrite(wp, "\"Not associated. Last with ");
 
 		if ((ret = wl_ioctl(name, WLC_GET_SSID, &ssid, sizeof(wlc_ssid_t))) < 0) {
-			retval += websWrite(wp, "<unknown>\",\"\",\"\",\"\",\"\",\"\",");
+			retval += websWrite(wp, "<unknown>\",\"\",\"\",\"\",\"\",\"\",\"-1\",");
 			return 0;
 		}
 
@@ -309,7 +315,7 @@ wl_status_array(int eid, webs_t wp, int argc, char_t **argv, int unit)
 		if (str_escape_quotes(ssidbuf, ssidbuftmp, sizeof(ssidbuf)) == 0 )
 			strlcpy(ssidbuf, ssidbuftmp, sizeof(ssidbuf));
 
-		retval += websWrite(wp, "%s\",\"\",\"\",\"\",\"\",\"\",", ssidbuf);
+		retval += websWrite(wp, "%s\",\"\",\"\",\"\",\"\",\"\",\"-1\",", ssidbuf);
 	}
 
 	return retval;
@@ -373,7 +379,7 @@ ej_wl_unit_status_array(int eid, webs_t wp, int argc, char_t **argv, int unit)
         }
 
 	if (nvram_match(strcat_r(prefix, "mode", tmp), "wds"))
-		ret += websWrite(wp, "\"\",\"\",\"\",\"\",\"%d\",\"\",", wl_control_channel(unit));
+		ret += websWrite(wp, "\"\",\"\",\"\",\"\",\"%d\",\"\",\"-1\",", wl_control_channel(unit));
 	else
 		ret += wl_status_array(eid, wp, argc, argv, unit);
 
