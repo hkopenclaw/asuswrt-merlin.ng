@@ -2971,16 +2971,12 @@ static var *evaluate(node *op, var *res)
 			if ((opinfo & OF_REQUIRED) && !op1)
 				syntax_error(EMSG_TOO_FEW_ARGS);
 			L.v = evaluate(op1, TMPVAR0);
-			if (opinfo & OF_STR1) {
-				L.s = getvar_s(L.v);
-				debug_printf_eval("L.s:'%s'\n", L.s);
-			}
 			if (opinfo & OF_NUM1) {
 				L_d = getvar_i(L.v);
 				debug_printf_eval("L_d:%f\n", L_d);
 			}
 		}
-		/* NB: Must get string/numeric values of L (done above)
+		/* NB: Must get numeric value of L (done above)
 		 * _before_ evaluate()'ing R.v: if both L and R are $NNNs,
 		 * and right one is large, then L.v points to Fields[NNN1],
 		 * second evaluate() reallocates and moves (!) Fields[],
@@ -2994,6 +2990,16 @@ static var *evaluate(node *op, var *res)
 			if (opinfo & OF_STR2) {
 				R.s = getvar_s(R.v);
 				debug_printf_eval("R.s:'%s'\n", R.s);
+			}
+		}
+
+		/* Get L.s _after_ R.v is evaluated: it may have realloc'd L.v.
+		 * Testcase: x = (v = "abc", gsub("b", "X", v));
+		 */
+		if (opinfo & OF_RES1) {
+			if (opinfo & OF_STR1) {
+				L.s = getvar_s(L.v);
+				debug_printf_eval("L.s:'%s'\n", L.s);
 			}
 		}
 
