@@ -1422,6 +1422,16 @@ function check_nodes_support_wireless_scheduler() {
 						</td>
 					</tr>
 
+					<tr>
+						<th><a class="hintstyle" href="javascript:void(0);" onClick="openHint(0, 2);"><#WLANConfig11b_x_BlockBCSSID_itemname#></a></th>
+						<td>
+							<input type="radio" value="1" name="wl_closed" class="input" <% nvram_match("wl_closed", "1", "checked"); %>><#checkbox_Yes#>
+							<input type="radio" value="0" name="wl_closed" class="input" <% nvram_match("wl_closed", "0", "checked"); %>><#checkbox_No#>
+							<br>
+							<span id="dwb_band_hide_hint" style="display:none"><#AiMesh_dedicated_backhaul_band_hide_SSID#></span>
+						</td>
+					</tr>
+
 					<!-- 2.4GHz Bluetooth Coexisistence mode, only for Broadcom platform -->
 					<tr>
 						<th><a class="hintstyle" href="javascript:void(0);" onClick="openHint(3,34);"><#WLANConfig11b_x_BTCoexistence_itemname#></a></th>

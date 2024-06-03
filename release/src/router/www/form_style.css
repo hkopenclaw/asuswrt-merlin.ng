@@ -2100,7 +2100,12 @@ padding-top:1px;
 #asus_eula_content{
 	line-height: 20px;
 }
-
+.sc_rule_link{
+	font-family:Lucida Console;
+	color:#FC0;
+	text-decoration:underline;
+	cursor:pointer;
+}
 #bottom_border{
 	border-bottom:5px #2A3539 solid;
 	padding:5px 10px 5px 10px;
