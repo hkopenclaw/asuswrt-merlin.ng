@@ -107,6 +107,9 @@
 .speed-meter-100{
 	background-image:url('images/New_ui/speedmeter.png');
 }
+.splitLine_BandwithMonitor{
+	width: auto !important;
+}
 </style>
 <script>
 // disable auto log out
@@ -573,7 +576,7 @@ function show_clients(priority_type){
 		code += '</tr>';
 		code += '</table></div></td>';
 		code += '</tr></table>';
-		code += '<div class="splitLine"></div>';
+		code += '<div class="splitLine splitLine_BandwithMonitor"></div>';
 		code += '</div>';
 	}
 
@@ -1815,7 +1818,7 @@ function getTrafficUnit(){
 
 						<tr>
 							<td>
-								<div colspan="2" class="monitor_qos_bg" style="width:99%;height:510px;border-radius:4px;margin-left:4px;overflow:auto;">
+								<div colspan="2" class="monitor_qos_bg" style="width:96%;height:510px;border-radius:4px;margin:0 2%;overflow:auto;">
 									<div id="sortable" style="padding-top:5px;">
 										<div style="width: 100%;text-align: center;margin-top: 50px;">
 											<img src="/images/InternetScan.gif" style="width: 50px;">
