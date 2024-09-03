@@ -87,7 +87,7 @@ var unii4Support = (function(){
 })();
 var cur_control_channel = [<% wl_control_channel(); %>][0];
 var reboot_needed_time = eval("<% get_default_reboot_time(); %>");
-var wl_unit = <% nvram_get("wl_unit"); %>;
+var wl_unit = httpApi.nvramGet(["wl_unit"]).wl_unit;
 var country = '';
 if(wl_unit == '1')
 	country = '<% nvram_get("wl1_country_code"); %>';
@@ -1241,7 +1241,7 @@ function validForm(){
 			ssid_array.push(httpApi.nvramGet(["wl2_ssid"]).wl2_ssid);
 		jsonPara["current_ssid"] = ssid_array;
 		if(!validator.dwb_check_wl_setting(jsonPara)) {
-			alert("The fronthaul SSID is the same as the backhaul SSID.");/* untranslated */
+			alert(`<#wireless_JS_dup_SSID#>`);
 			return false;
 		}
 	}
@@ -1885,6 +1885,14 @@ function he_frame_mode(obj) {
 }
 
 var band1_enable_bw_160 = '<% nvram_get("wl1_bw_160"); %>';
+var band1_enable_bw_160 = (function(){
+	if(!wl_info['1'].bw_160_support){
+		return '0';
+
+	}
+
+	return '<% nvram_get("wl1_bw_160"); %>'
+})();
 var band2_enable_bw_160 = '<% nvram_get("wl2_bw_160"); %>';
 function separateGenBWTable(unit){
 	var bws = new Array();
@@ -1955,7 +1963,13 @@ function separateGenBWTable(unit){
 }
 function separateEnable_160MHz(obj){
 	if(obj.id == 'band1_160'){
-		band1_enable_bw_160 = obj.checked ? 1 : 0;
+		band1_enable_bw_160 = (function(){
+			if(!wl_info['1'].bw_160_support){
+				return '0';
+			}
+
+			return obj.checked ? 1 : 0;
+		})();
 		separateGenBWTable('1');
 	}
 	else if(obj.id == 'band2_160'){

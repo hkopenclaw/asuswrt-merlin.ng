@@ -811,7 +811,7 @@ function generate_country_selection(){
 	if(EG_mode){
 		document.form.location_code.disabled = true;
 		document.getElementById('tx_power_desc_EG').style.display = "";
-		if(wl_unit_value == "0"){	//2.4GHz
+		if(is_unit_24g(wl_unit_value)){	//2.4GHz
 			document.getElementById('wl_txPower_field_title').innerHTML = "<#WLANConfig11b_TxPower_itemname#>&nbsp;&nbsp;&nbsp;&nbsp;<20dBm";
 			document.getElementById('tx_power_desc_EG').innerHTML = "<20dBm";
 		}
@@ -899,7 +899,7 @@ function changeRSSI(_switch){
 	else{
 		document.getElementById("rssiDbm").style.display = "";
 		var default_value = "-70";
-		if(amesh_support && wl_unit_value == "0" && ameshRouter_support)
+		if(amesh_support && is_unit_24g(wl_unit_value) && ameshRouter_support)
 			default_value = "-70";
 		if(wl_user_rssi_onload == 0)
 			document.form.wl_user_rssi.value = default_value;
@@ -911,7 +911,7 @@ function changeRSSI(_switch){
 var reboot_confirm=0;
 function applyRule(){
 	if(lantiq_support && wave_ready != 1){
-		alert("Please wait a minute for wireless ready");
+		alert(`<#Wireless_ready#>`);
 		return false;
 	}
 	
@@ -937,7 +937,7 @@ function applyRule(){
 			reboot_confirm=1;
 		}
 
-		if(wl_unit_value == "1" && "<% nvram_get("wl1_country_code"); %>" == "EU" && based_modelid == "RT-AC87U"){	//for EU RT-AC87U 5G Advanced setting
+		if(is_unit_5g(wl_unit_value) && "<% nvram_get("wl1_country_code"); %>" == "EU" && based_modelid == "RT-AC87U"){	//for EU RT-AC87U 5G Advanced setting
 			if(document.form.wl1_80211h[0].selected && "<% nvram_get("wl1_chanspec"); %>" == "0")	//Interlocking set acs_dfs="0" while disabled 802.11h and wl1_chanspec="0"(Auto)
 				document.form.acs_dfs.value = "0";
 		}
@@ -959,13 +959,13 @@ function applyRule(){
 			}				
 		}
 
-		if((based_modelid == "RT-AC87U") && wl_unit_value == "1"){
+		if((based_modelid == "RT-AC87U") && is_unit_5g(wl_unit_value)){
 			if(document.form.wl_mumimo.value != "<% nvram_get("wl_mumimo"); %>"){
 				reboot_confirm=1;	
 			}
 		}
 
-		if(lantiq_support && wl_unit_value == "1"){
+		if(lantiq_support && is_unit_5g(wl_unit_value)){
 			document.form.wl1_mumimo.value = document.form.wl_mumimo.value;
 			document.form.group_id.value = "mumimo"
 		}
@@ -1090,22 +1090,19 @@ power_table_desc = ["<#WLANConfig11b_TxPower1#>", "<#WLANConfig11b_TxPower2#>", 
 //power_table_desc = ["Power Saving", "Fair", "Balance", "Good", "Performance"];
 //power_table_desc = ["省電", "弱", "平衡", "強", "效能"];
 function register_event(){
-	
-	$(function() {
-		$( "#slider" ).slider({
-			orientation: "horizontal",
-			range: "min",
-			min:1,
-			max: 5,
-			value:5,
-			slide:function(event, ui){
-				document.getElementById('tx_power_desc').innerHTML = power_table_desc[ui.value-1];
-			},
-			stop:function(event, ui){
-				set_power(ui.value);	  
-			}
-		}); 
-	});
+    $( "#slider" ).slider({
+        orientation: "horizontal",
+        range: "min",
+        min:1,
+        max: 5,
+        value:5,
+        slide:function(event, ui){
+            document.getElementById('tx_power_desc').innerHTML = power_table_desc[ui.value-1];
+        },
+        stop:function(event, ui){
+            set_power(ui.value);
+        }
+    });
 }
 
 function set_power(power_value){	
@@ -1115,12 +1112,12 @@ function set_power(power_value){
 
 function init_cookie(){
 	if(document.cookie.indexOf('clock_type') == -1)		//initialize
-		document.cookie = "clock_type=1";		
-			
+		document.cookie = "clock_type=1";
+
 	x = document.cookie.split(';');
 	for(i=0;i<x.length;i++){
 		if(x[i].indexOf('clock_type') != -1){
-			clock_type = x[i].substring(x[i].length-1, x[i].length);			
+			clock_type = x[i].substring(x[i].length-1, x[i].length);
 		}	
 	}
 }

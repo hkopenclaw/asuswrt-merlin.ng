@@ -11,11 +11,12 @@
 <title><#Web_Title#> - <#menu5_1_2#></title>
 <link rel="stylesheet" type="text/css" href="index_style.css"> 
 <link rel="stylesheet" type="text/css" href="form_style.css">
+<script type="text/javascript" src="/js/jquery.js"></script>
 <script type="text/javascript" src="/state.js"></script>
 <script type="text/javascript" src="/general.js"></script>
 <script type="text/javascript" src="/help.js"></script>
 <script type="text/javascript" src="/popup.js"></script>
-<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/httpApi.js"></script>
 <script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script><% wl_get_parameter(); %>
 $(function () {
@@ -23,20 +24,23 @@ $(function () {
 		addNewScript('/require/modules/amesh.js');
 	}
 });
-var wsc_config_state_old = '<% nvram_get("wsc_config_state"); %>';
-var wps_enable_old = '<% nvram_get("wps_enable"); %>';
-var wl_wps_mode_old = '<% nvram_get("wl_wps_mode"); %>';
+
+const nvram = httpApi.nvramGet(["wsc_config_state", "wps_enable", "wps_band_x", "wl_wps_mode", "productid", "wl_closed", "wl0_radio", "wl1_radio"]);
+var wsc_config_state_old = nvram.wsc_config_state;
+var wps_enable_old = nvram.wps_enable;
+var wl_wps_mode_old = nvram.wl_wps_mode;
 var secs;
 var timerID = null;
 var timerRunning = false;
 var timeout = 2000;
 var delay = 1000;
-var productid='<% nvram_get("productid"); %>';
+var productid= nvram.productid;
 var wl_ssid_closed = "<% nvram_get("wl_closed"); %>";
-var curState = "<% nvram_get("wps_enable"); %>";
-var radio_2 = '<% nvram_get("wl0_radio"); %>';
-var radio_5 = '<% nvram_get("wl1_radio"); %>';
+var curState = nvram.wps_enable;
+var radio_2 = nvram.wl0_radio;
+var radio_5 = nvram.wl1_radio;
 var band_string = "";
+let cur_wps_band = nvram.wps_band_x;
 
 function reject_wps(auth_mode, wep){
 	return (auth_mode == "open" && wep != "0") || auth_mode == "shared" || auth_mode == "psk" || auth_mode == "wpa" || auth_mode == "wpa2" || auth_mode == "wpawpa2" || auth_mode == "radius";
@@ -71,6 +75,7 @@ function initial(){
 			}
 			
 			document.getElementById("wps_switch").style.display = "none";	
+			document.form.wps_unit.value = cur_wps_band;
 			document.getElementById("wps_select").style.display = "";
 		}								
 		
@@ -217,7 +222,7 @@ function enableWPS(){
 
 function configCommand(){
 	if(lantiq_support && wave_ready != 1){
-		alert("Please wait a minute for wireless ready");
+		alert(`<#Wireless_ready#>`);
 		return false;
 	}
 
@@ -238,7 +243,7 @@ function configCommand(){
 
 function resetWPS(){
 	if(lantiq_support && wave_ready != 1){
-		alert("Please wait a minute for wireless ready");
+		alert(`<#Wireless_ready#>`);
 		return false;
 	}
 
