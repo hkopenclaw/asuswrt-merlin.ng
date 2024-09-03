@@ -11,12 +11,12 @@
 <link rel="stylesheet" type="text/css" href="index_style.css">
 <link rel="stylesheet" type="text/css" href="form_style.css">
 <link rel="stylesheet" type="text/css" href="usp_style.css">
+<script type="text/javascript" src="/js/jquery.js"></script>
 <script type="text/javascript" src="/state.js"></script>
 <script type="text/javascript" src="/popup.js"></script>
 <script type="text/javascript" src="/help.js"></script>
 <script type="text/javascript" src="/validator.js"></script>
 <script type="text/javascript" src="/disk_functions.js"></script>
-<script type="text/javascript" src="/js/jquery.js"></script>
 <script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/disk_functions.js"></script>
 <script type="text/javascript" src="/form.js"></script>
@@ -974,8 +974,8 @@ function set_dms_dir(obj){
       	</div>
 		<div id="apply_btn">
            		<input type="button" class="button_gen" onclick="applyRule()" value="<#CTL_apply#>"/>
-       </div>      	
-    	</td> 
+       </div>
+       </td> 
   </tr>    
   
   <tr>
