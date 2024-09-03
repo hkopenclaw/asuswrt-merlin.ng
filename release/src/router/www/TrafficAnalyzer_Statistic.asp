@@ -1434,8 +1434,9 @@ function cal_panel_block(obj){
 	else if(winWidth <=1050){
 		blockmarginLeft= (winWidth)*0.2 + document.body.scrollLeft;
 	}
-
-	document.getElementById(obj).style.marginLeft = blockmarginLeft+"px";
+    if(document.getElementById(obj)!==null){
+	    document.getElementById(obj).style.marginLeft = blockmarginLeft+"px";
+    }
 }
 
 function eula_confirm(){
