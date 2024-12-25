@@ -23,6 +23,7 @@
 <% get_wgc_parameter(); %>
 
 var wgc_enable = '<% nvram_get("wgc_enable"); %>';
+var wgc_unit = '<% nvram_get("wgc_unit"); %>';
 
 function initial(){
 	show_menu();
@@ -42,7 +43,11 @@ function initial(){
 	$('#divSwitchMenu').html(gen_switch_menu(vpn_client_array, "Wireguard"));
 
 	if (wgc_enable == '1') {
+		setTimeout("getConnStatus()", 2000);
 		document.getElementById("WgcLogTable").style.display = "";
+		document.getElementById("wgcstate").innerHTML = '<img id="loadingicon" style="margin-left:5px;" src="/images/InternetScan.gif">';
+	} else {
+		document.getElementById("wgcstate").innerHTML = '<span>Stopped</span>';
 	}
 }
 
@@ -62,6 +67,59 @@ function validForm(){
 function change_wgc_unit(unit){
 	document.chg_wgc.wgc_unit.value=unit.toString();
 	document.chg_wgc.submit();
+}
+
+
+function getConnStatus() {
+	$.ajax({
+		url: 'ajax_vpn_status.asp',
+		dataType: 'script',
+		error: function(xhr){
+			getConnStatus();
+		},
+		success: function(response){
+			showConnStatus();
+		}
+	});
+}
+
+function showConnStatus() {
+	var state = "0";
+
+	switch (wgc_unit) {
+	case "1":
+		state = wgc1_status;
+		localip = wgc1_ip;
+		remoteip = wgc1_rip;
+		break;
+	case "2":
+		state = wgc2_status;
+		localip = wgc2_ip;
+		remoteip = wgc2_rip;
+		break;
+	case "3":
+		state = wgc3_status;
+		localip = wgc3_ip;
+		remoteip = wgc3_rip;
+		break;
+	case "4":
+		state = wgc4_status;
+		localip = wgc4_ip;
+		remoteip = wgc4_rip;
+		break;
+	case "5":
+		state = wgc5_status;
+		localip = wgc5_ip;
+		remoteip = wgc5_rip;
+		break;
+	}
+
+	if (state == 0) {
+		document.getElementById("wgcstate").innerHTML = "<span>Stopped</span>";
+	} else {
+		document.getElementById("wgcstate").innerHTML =  "<span>Connected (Local: "+ localip + " - Public: " + remoteip + ") <a href='#' style='padding-left:12px;text-decoration:underline;' onclick='setTimeout(\"getConnStatus()\", 2000);'>Refresh</a></span>";
+	}
+
 }
 
 </script>
@@ -115,7 +173,7 @@ function change_wgc_unit(unit){
 					<table id="WgcBasicTable" width="100%" border="1" align="center" cellpadding="4" cellspacing="0" class="FormTable">
 						<thead>
 							<tr>
-								<td colspan="2"><#t2BC#></td>
+								<td colspan="2">Client control</td>
 							</tr>
 						</thead>
 						<tr id="wgc_unit_field" class="rept ew">
@@ -135,6 +193,12 @@ function change_wgc_unit(unit){
 							<td>
 								<input type="radio" value="1" name="wgc_enable" class="input" <% nvram_match("wgc_enable", "1", "checked"); %>><#checkbox_Yes#></input>
 								<input type="radio" value="0" name="wgc_enable" class="input" <% nvram_match("wgc_enable", "0", "checked"); %>><#checkbox_No#></input>
+							</td>
+						</tr>
+						<tr>
+							<th>Status</th>
+							<td>
+								<div id="wgcstate"></div>
 							</td>
 						</tr>
 						<tr id="wgc_nat">
