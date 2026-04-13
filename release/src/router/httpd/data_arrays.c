@@ -1212,9 +1212,9 @@ void ctvbuf(FILE *f) {
 
 int ej_connlist_array(int eid, webs_t wp, int argc, char **argv) {
 	FILE *fp;
-	char line[100];
+	char line[150];
 	int firstline = 1;
-	char proto[6], address[16], dest[16], state[15], port1[6], port2[6];
+	char proto[6], address[INET6_ADDRSTRLEN], dest[INET6_ADDRSTRLEN], state[15], port1[6], port2[6];
 	int ret = 0;
 
 	ret += websWrite(wp, "var connarray = [");
