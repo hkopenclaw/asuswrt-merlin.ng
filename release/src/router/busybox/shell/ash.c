@@ -402,6 +402,7 @@ struct globals_misc {
 	int shlvl;
 #define rootshell (!shlvl)
 	int errlinno;
+	unsigned func_depth;
 
 	char *minusc;  /* argument to -c option */
 
@@ -489,6 +490,7 @@ extern struct globals_misc *BB_GLOBAL_CONST ash_ptr_to_globals_misc;
 #define rootpid     (G_misc.rootpid    )
 #define shlvl       (G_misc.shlvl      )
 #define errlinno    (G_misc.errlinno   )
+#define func_depth (G_misc.func_depth )
 #define minusc      (G_misc.minusc     )
 #define curdir      (G_misc.curdir     )
 #define physdir     (G_misc.physdir    )
@@ -9918,6 +9920,10 @@ evalfun(struct funcnode *func, int argc, char **argv, int flags)
 	int savefuncline;
 	char *savefuncname;
 	char *savetrap = NULL;
+	enum { MAX_ASH_FUNC_DEPTH = 500 };
+
+	if (func_depth >= MAX_ASH_FUNC_DEPTH)
+		ash_msg_and_raise_error("function recursion limit exceeded");
 
 	if (!Eflag) {
 		savetrap = trap[NTRAP_ERR];
@@ -9936,6 +9942,7 @@ evalfun(struct funcnode *func, int argc, char **argv, int flags)
 	exception_handler = &jmploc;
 	shellparam.malloced = 0;
 	func->count++;
+	func_depth++;
 	funcname = func->n.ndefun.text;
 	funcline = func->n.ndefun.linno;
 	INT_ON;
@@ -9957,6 +9964,7 @@ evalfun(struct funcnode *func, int argc, char **argv, int flags)
 	}
 	funcline = savefuncline;
 	lineno = savelineno;
+	func_depth--;
 	freefunc(func);
 	freeparam(&shellparam);
 	shellparam = saveparam;
