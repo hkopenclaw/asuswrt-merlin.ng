@@ -634,6 +634,7 @@ struct globals2 {
 	smalluint exitcode;
 
 	unsigned evaluate__seed;
+	unsigned evaluate__func_depth;
 	var *evaluate__fnargs;
 	regex_t evaluate__sreg;
 
@@ -704,6 +705,7 @@ static const char EMSG_UNEXP_TOKEN[] ALIGN1 = "Unexpected token";
 static const char EMSG_DIV_BY_ZERO[] ALIGN1 = "Division by zero";
 static const char EMSG_INV_FMT[] ALIGN1 = "Invalid format specifier";
 static const char EMSG_TOO_FEW_ARGS[] ALIGN1 = "Too few arguments";
+static const char EMSG_RECURSION[] ALIGN1 = "Recursion limit exceeded";
 static const char EMSG_NOT_ARRAY[] ALIGN1 = "Not an array";
 static const char EMSG_POSSIBLE_ERROR[] ALIGN1 = "Possible syntax error";
 static const char EMSG_UNDEF_FUNC[] ALIGN1 = "Call to undefined function";
@@ -2980,6 +2982,7 @@ static var *evaluate(node *op, var *res)
 #define fnargs (G.evaluate__fnargs)
 /* seed is initialized to 1 */
 #define seed   (G.evaluate__seed)
+#define func_depth (G.evaluate__func_depth)
 #define sreg   (G.evaluate__sreg)
 
 	var *tmpvars;
@@ -3287,6 +3290,9 @@ static var *evaluate(node *op, var *res)
 
 			if (!op->r.f->defined)
 				syntax_error(EMSG_UNDEF_FUNC);
+			if (func_depth >= 1000)
+				syntax_error(EMSG_RECURSION);
+			func_depth++;
 
 			/* The body might be empty, still has to eval the args */
 			nargs = op->r.f->nargs;
@@ -3316,6 +3322,7 @@ static var *evaluate(node *op, var *res)
 
 			g_progname = sv_progname;
 			fnargs = sv_fnargs;
+			func_depth--;
 
 			break;
 		}
@@ -3671,6 +3678,7 @@ static var *evaluate(node *op, var *res)
 	return res;
 #undef fnargs
 #undef seed
+#undef func_depth
 #undef sreg
 }
 
