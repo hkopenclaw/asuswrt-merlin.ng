@@ -24,7 +24,6 @@
 <script type="text/javascript" src="/validator.js"></script>
 <script type="text/javascript" src="/js/jquery.js"></script>
 <script type="text/javascript" src="/calendar/jquery-ui.js"></script> 
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/js/weekSchedule/weekSchedule.js"></script>
 <script type="text/javascript" src="/form.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
@@ -626,33 +625,31 @@ function show_inner_tab(){
 				<div style="font-size:14px;margin-left:6px;margin-bottom:6px;"><#Block_All_Device_Desc#></div>
 				<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">
 					<tr>
-						<th><#Block_All_Device#></th>
+						<th id="block_all_label"><#Block_All_Device#></th>
 						<td>
-							<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="radio_block_all"></div>
-							<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
-								<script type="text/javascript">
-									$('#radio_block_all').iphoneSwitch('<% nvram_get("MULTIFILTER_BLOCK_ALL"); %>',
-										function(){
-											httpApi.nvramSet({
-												"action_mode": "apply",
-												"rc_service": "restart_firewall",
-												"MULTIFILTER_BLOCK_ALL": "1"
-											}, function(){
-												showLoading(3);
-											});
-										},
-										function(){
-											httpApi.nvramSet({
-												"action_mode": "apply",
-												"rc_service": "restart_firewall",
-												"MULTIFILTER_BLOCK_ALL": "0"
-											}, function(){
-												showLoading(3);
-											});
-										}
-									);
-								</script>
-							</div>
+							<button type="button" class="css_switch" id="radio_block_all" role="switch" aria-labelledby="block_all_label" aria-checked="false"></button>
+							<script type="text/javascript">
+								init_css_switch("radio_block_all", '<% nvram_get("MULTIFILTER_BLOCK_ALL"); %>' == "1",
+									function(){
+										httpApi.nvramSet({
+											"action_mode": "apply",
+											"rc_service": "restart_firewall",
+											"MULTIFILTER_BLOCK_ALL": "1"
+										}, function(){
+											showLoading(3);
+										});
+									},
+									function(){
+										httpApi.nvramSet({
+											"action_mode": "apply",
+											"rc_service": "restart_firewall",
+											"MULTIFILTER_BLOCK_ALL": "0"
+										}, function(){
+											showLoading(3);
+										});
+									}
+								);
+							</script>
 						</td>
 					</tr>
 				</table>
@@ -686,27 +683,25 @@ function show_inner_tab(){
 			<!--=====Beginning of Main Content=====-->
 			<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable schedule_block_off">
 				<tr>
-					<th id="PC_enable"><#ParentalCtrl_Enable#></th>
+						<th id="PC_enable"><#ParentalCtrl_Enable#></th>
 					<td>
-						<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="radio_ParentControl_enable"></div>
-						<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
-							<script type="text/javascript">
-								$('#radio_ParentControl_enable').iphoneSwitch('<% nvram_get("MULTIFILTER_ALL"); %>',
-									function(){
-											document.form.MULTIFILTER_ALL.value = 1;
-											$(".switch_on_content").show();
-									},
-									function(){
-										document.form.MULTIFILTER_ALL.value = 0;
-										$(".switch_on_content").hide();
-										if(document.form.MULTIFILTER_ALL.value == '<% nvram_get("MULTIFILTER_ALL"); %>')
-											return false;
+						<button type="button" class="css_switch" id="radio_ParentControl_enable" role="switch" aria-labelledby="PC_enable" aria-checked="false"></button>
+						<script type="text/javascript">
+							init_css_switch("radio_ParentControl_enable", '<% nvram_get("MULTIFILTER_ALL"); %>' == "1",
+								function(){
+										document.form.MULTIFILTER_ALL.value = 1;
+										$(".switch_on_content").show();
+								},
+								function(){
+									document.form.MULTIFILTER_ALL.value = 0;
+									$(".switch_on_content").hide();
+									if(document.form.MULTIFILTER_ALL.value == '<% nvram_get("MULTIFILTER_ALL"); %>')
+										return false;
 
-										applyRule(1);
-									}
-								);
-							</script>
-						</div>
+									applyRule(1);
+								}
+							);
+						</script>
 					</td>
 				</tr>
 				<tr class="switch_on_content">

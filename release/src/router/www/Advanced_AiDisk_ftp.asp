@@ -19,7 +19,6 @@
 <script type="text/javascript" src="/popup.js"></script>
 <script type="text/javascript" src="/validator.js"></script>
 <script type="text/javascript" src="/disk_functions.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
 <script type="text/javascript" src="/form.js"></script>
 <script type="text/javascript">
@@ -828,70 +827,61 @@ function secure_check(flag){
 		<td>
 			<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">
 				<tr>
-				<th><#enableFTP#></th>
+				<th id="ftp_enable_label"><#enableFTP#></th>
 					<td>
-						<div class="left" style="width:94px; float:left; cursor:pointer;" id="radio_ftp_enable"></div>
-						<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
-							<script type="text/javascript">
-								$('#radio_ftp_enable').iphoneSwitch(FTP_status, 
-									function() {
-										switchAppStatus(PROTOCOL);
-									},
-									function() {
-										switchAppStatus(PROTOCOL);
-									}
-								);
-							</script>
-						</div>
+						<button type="button" class="css_switch" id="radio_ftp_enable" role="switch" aria-labelledby="ftp_enable_label" aria-checked="false"></button>
+						<script type="text/javascript">
+							init_css_switch("radio_ftp_enable", FTP_status == 1,
+								function() {
+									switchAppStatus(PROTOCOL);
+								},
+								function() {
+									switchAppStatus(PROTOCOL);
+								}
+							);
+						</script>
 						<span id="ftpPortConflict"></span>
 					</td>
 				</tr>										
 				<tr>
-				<th><#enableWANaccess#></th>
+				<th id="ftp_wan_enable_label"><#enableWANaccess#></th>
 					<td>
-						<div class="left" style="width:94px; float:left; cursor:pointer;" id="radio_wan_ftp_enable"></div>
-						<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
-							<script type="text/javascript">
-								$('#radio_wan_ftp_enable').iphoneSwitch(FTP_WAN_status,
-									function() {
-										switchWanStatus(1);
-									},
-									function() {
-										switchWanStatus(0);
-									},
-									{
-										switch_on_container_path: '/switcherplugin/iphone_switch_container_off.png'
-									}
-								);
-							</script>
-						</div>
+						<button type="button" class="css_switch" id="radio_wan_ftp_enable" role="switch" aria-labelledby="ftp_wan_enable_label" aria-checked="false"></button>
+						<script type="text/javascript">
+							init_css_switch("radio_wan_ftp_enable", FTP_WAN_status == 1,
+								function() {
+									switchWanStatus(1);
+								},
+								function() {
+									switchWanStatus(0);
+								}
+							);
+						</script>
 					</td>
 				</tr>
 
-				<tr id="radio_anonymous_enable_tr" style="height: 60px;">
-				<th><#AiDisk_Anonymous_Login#></th>
+				<tr id="radio_anonymous_enable_tr">
+				<th id="ftp_anonymous_label"><#AiDisk_Anonymous_Login#></th>
 					<td>
-						<div class="left" style="margin-top:5px;width:94px; float:left; cursor:pointer;" id="radio_anonymous_enable"></div>
-						<div class="iphone_switch_container" style="display: table-cell;vertical-align: middle;height:45px; position: relative; overflow: hidden">
-							<script type="text/javascript">
-								$('#radio_anonymous_enable').iphoneSwitch(!get_manage_type(PROTOCOL), 
-									function() {
-										if(ftp_ssl_support && ftp_tls_orig=="1"){
-											alert("<#usb_tls_conflict#>");
-											refreshpage();
-										}
-										else{
-											switchAccount(PROTOCOL);
-										}
-
-									},
-									function() {
+						<button type="button" class="css_switch" style="margin-top:5px;" id="radio_anonymous_enable" role="switch" aria-labelledby="ftp_anonymous_label" aria-checked="false"></button>
+						<script type="text/javascript">
+							init_css_switch("radio_anonymous_enable", !get_manage_type(PROTOCOL),
+								function() {
+									if(ftp_ssl_support && ftp_tls_orig=="1"){
+										alert("<#usb_tls_conflict#>");
+										refreshpage();
+									}
+									else{
 										switchAccount(PROTOCOL);
 									}
-								);
-							</script>
-							<span id="loginMethod" style="color:var(--wrt-badge-warning-color,#FFCC00)"></span>
-						</div>	
+
+								},
+								function() {
+									switchAccount(PROTOCOL);
+								}
+							);
+						</script>
+						<span id="loginMethod" style="color:var(--wrt-badge-warning-color,#FFCC00)"></span>
 					</td>
 				</tr>
 				<tr id="radio_ftp_tls_enable_tr">
