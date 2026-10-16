@@ -58,12 +58,12 @@
 }
 .MethodDesc{
 	font-style: italic;
-	color: #999;
+	color: var(--wrt-text-muted-color, #999);
 }
 .imdShade{
-	-moz-box-shadow: 15px 15px 10px #333;
-	-webkit-box-shadow: 15px 15px 10px #333;
-	box-shadow: 15px 15px 10px #333;
+	-moz-box-shadow: var(--wrt-card-shadow, 15px 15px 10px #333);
+	-webkit-box-shadow: var(--wrt-card-shadow, 15px 15px 10px #333);
+	box-shadow: var(--wrt-card-shadow, 15px 15px 10px #333);
 }
 </style>
 <script>
