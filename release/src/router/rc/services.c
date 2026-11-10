@@ -4659,7 +4659,8 @@ start_ddns(char *caller)
 #endif
 		&& f_exists(cache_path) /* Not forced to restart DDNS */
 	) {
-		logmessage("ddns", "IP address, server and hostname have not changed since the last update.");
+		if (nvram_get_int("ddns_debug"))
+			logmessage("ddns", "IP address, server and hostname have not changed since the last update.");
 		nvram_set("ddns_updated", "1");
 		/* for UI display */
 		nvram_set("ddns_return_code", "");
