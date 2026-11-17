@@ -147,6 +147,14 @@ ej_get_leases_array(int eid, webs_t wp, int argc, char_t **argv)
 }
 
 
+/* Lease files hold text from LAN clients, and the pages write it into a script block. */
+static void strip_upnp_chars(char *str, const char *chars)
+{
+	for (; *str; str++)
+		if (strchr(chars, *str))
+			*str = '_';
+}
+
 #ifdef RTCONFIG_IPV6
 #ifdef RTCONFIG_IGD2
 int
@@ -257,14 +265,15 @@ ej_get_upnp_array(int eid, webs_t wp, int argc, char_t **argv)
 		desc[0] = '\0';
 
 		if (sscanf(line,
-			"%3[^:]:"
-			"%5[^:]:"
-			"%15[^:]:"
-			"%5[^:]:"
-			"%14[^:]:"
+			"%3[A-Z]:"
+			"%5[0-9]:"
+			"%15[0-9.]:"
+			"%5[0-9]:"
+			"%14[0-9]:"
 			"%199[^\n]",
 			proto, eport, iaddr, iport, timestamp, desc) < 5) continue;
 
+		strip_upnp_chars(desc, "<>&");
 		if (str_escape_quotes(desc2, desc, sizeof(desc2)) == 0)
 			strlcpy(desc2, desc, sizeof(desc2));
 
