@@ -57,8 +57,10 @@ int rtkswitch_ioctl(int val, int val2)
 	case 0:		/* Get LAN phy status of all LAN ports */
 #endif
 	case 1:		/* Dump all counters of the specified LAN port */
+			close(fd);
 			return rtkswitch_port_stat(val2 + 1);
 	case 7:		/* Dump L2 lookup table of specified LAN port */
+			close(fd);
 			return rtkswitch_port_mactable(val2 + 1);
 	case 3:		/* Get link status of the specified LAN port */
 	case 4:		/* Get link status of LAN ports */
@@ -238,7 +240,6 @@ int rtkswitch_port_speed(int port)
 		memset(&pS, 0, sizeof(pS));
 		if (ioctl(fd, 0, &pS) < 0) {
 			perror("rtkswitch ioctl");
-			close(fd);
 		}
 
 		close(fd);
@@ -273,7 +274,6 @@ int rtkswitch_port_duplex(int port)
 		memset(&pS, 0, sizeof(pS));
 		if (ioctl(fd, 0, &pS) < 0) {
 			perror("rtkswitch ioctl");
-			close(fd);
 		}
 
 		close(fd);
@@ -434,7 +434,6 @@ int rtkswitch_port_stat(int port)
 		*p = port - 1;
 		if (ioctl(fd, 1, &Port_cntrs) < 0) {
 			perror("rtkswitch ioctl");
-			close(fd);
 		} else
 			show_port_stat(&Port_cntrs);
 
@@ -472,7 +471,6 @@ int rtkswitch_port_mactable(int port)
 		*p = port - 1;
 		if (ioctl(fd, 7, &Port_mactable) < 0) {
 			perror("rtkswitch ioctl");
-			close(fd);
 		} else
 			show_port_mactable(&Port_mactable);
 
