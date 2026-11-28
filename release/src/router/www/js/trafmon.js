@@ -146,6 +146,15 @@ function tm_switchPage(page, current){
 		case "4":
 			location.href = "/Main_TrafficMonitor_monthly.asp";
 			break;
+		case "5":
+			location.href = "/Main_TrafficMonitor_devrealtime.asp";
+			break;
+		case "6":
+			location.href = "/Main_TrafficMonitor_devdaily.asp";
+			break;
+		case "7":
+			location.href = "/Main_TrafficMonitor_devmonthly.asp";
+			break;
 	}
 }
 

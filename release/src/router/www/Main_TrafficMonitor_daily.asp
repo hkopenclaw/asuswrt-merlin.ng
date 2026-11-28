@@ -31,7 +31,7 @@
 </style>
 
 <script type='text/javascript'>
-var nvram = httpApi.nvramGet(["rstats_enable"]);
+var nvram = httpApi.nvramGet(["rstats_enable", "cstats_enable"]);
 
 var daily_history = [];
 var barDataUl, barDataDl, barLabels;
@@ -69,6 +69,28 @@ function init(){
 	var scaleCookie;
 
 	if (nvram.rstats_enable != '1') return;
+
+	if (nvram.cstats_enable == '1') {
+		selGroup = document.getElementById('page_select');
+
+		optGroup = document.createElement('OPTGROUP');
+		optGroup.label = "Per device";
+
+		opt = document.createElement('option');
+		opt.innerHTML = "<#menu4_2_1#>";
+		opt.value = "5";
+		optGroup.appendChild(opt);
+		opt = document.createElement('option');
+		opt.innerHTML = "<#menu4_2_3#>";
+		opt.value = "6";
+		optGroup.appendChild(opt);
+		opt = document.createElement('option');
+		opt.innerHTML = "Monthly";
+		opt.value = "7";
+		optGroup.appendChild(opt);
+
+		selGroup.appendChild(optGroup);
+	}
 
 	months = generateMonthsLabels();
 	document.getElementById("chart").style.backgroundColor = chartBackgroundColor;
