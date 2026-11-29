@@ -406,7 +406,7 @@ function drawGraph(ifname){
 
 <table class="content" align="center" cellpadding="0" cellspacing="0">
   <tr>
-	<td width="23">&nbsp;</td>
+	<td width="17">&nbsp;</td>
 
 <!--=====Beginning of Main Menu=====-->
 	<td valign="top" width="202">
@@ -434,7 +434,7 @@ function drawGraph(ifname){
 														</td>
 														<td>
 															<div align="right">
-																<select id="page_select" onchange="tm_switchPage(this.options[this.selectedIndex].value, '2')" class="input_option" style="margin-top:8px;">
+																<select id="page_select" onchange="tm_switchPage(this.options[this.selectedIndex].value, '2')" class="input_option">
 																	<option value="1"><#menu4_2_1#></option>
 																	<option value="2" selected><#menu4_2_2#></option>
 																	<option value="3"><#menu4_2_3#></option>
@@ -445,9 +445,10 @@ function drawGraph(ifname){
 											</td>
 										</tr>
 										<tr>
-											<td><div style="margin:10px 0 10px 5px;" class="splitLine"></div>
-												<div class="formfontdesc">The charts can be zoomed in and panned for closer inspection of a specific period of time.</div>
-											</td>
+											<td height="5"><div class="splitLine"></div></td>
+										</tr>
+										<tr>
+											<td><div class="formfontdesc">The charts can be zoomed in and panned for closer inspection of a specific period of time.</div></td>
 										</tr>
 										<tr>
 											<td id="graph_content">
