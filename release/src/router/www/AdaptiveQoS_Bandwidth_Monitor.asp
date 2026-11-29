@@ -485,11 +485,11 @@ function show_clients(priority_type){
 				code += '<div id="icon_' + i + '" onclick="show_apps(this);" class="closed qosLevel' + clientObj.qosLevel + ' clientIcon" ';
 			}
             code += '>';
-            if(clientObj.isUserUplaodImg){
-                code += '<img class="clientIcon" src="' + userIconBase64 + '">';
-            }else{
-                code += '<i class="type" style="--svg:url(' + userIconBase64 + ')"></i>';
-            }
+            /* getUploadIcon() returning data means an uploaded image exists.
+               Always render it as <img>: the isUserUplaodImg gate never fires
+               because no backend on this branch sets that field, and the <i>
+               mask fallback turns an opaque upload into a solid white square. */
+            code += '<img class="clientIcon" src="' + userIconBase64 + '">';
 			code += '</div>';
 		}
 		else if(clientObj.type != "0" || clientObj.vendor == "") {
