@@ -9,10 +9,10 @@
 <title>AiDisk Wizard</title>
 <link rel="stylesheet" type="text/css" href="aidisk.css">
 <link rel="stylesheet" type="text/css" href="/form_style.css">
+<script type="text/javascript" src="/js/jquery.js"></script>
 <script type="text/javascript" src="/state.js"></script>
 <script type="text/javaScript" src="/general.js"></script>
 <script type="text/javaScript" src="/validator.js"></script>
-<script type="text/javaScript" src="/js/jquery.js"></script>
 <script>
 var ddns_server_x = '<% nvram_get("ddns_server_x"); %>';
 var ddns_hostname_x = '<% nvram_get("ddns_hostname_x"); %>';
@@ -203,7 +203,8 @@ function checkDDNSReturnCode(){
 			if( (ddns_return_code == 'register,200')
 			||  (ddns_return_code == 'register,220')
 			||  (ddns_return_code == 'register,230')
-			||  (ddns_return_code == 'no_change') ) {
+			||  (ddns_return_code == 'no_change')
+			||  (ddns_return_code == '') ) {
 		        	parent.setASUSDDNS_enable("1");
                 		document.form.action = "/aidisk/Aidisk-4.asp";
 		                document.form.target = "";
