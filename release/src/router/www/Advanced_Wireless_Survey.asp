@@ -54,7 +54,21 @@ function initial(){
 
 	update_site_info();
 	showSiteTable();
+	adjustScanContainerHeight();
+	window.addEventListener("resize", adjustScanContainerHeight);
 
+}
+
+function adjustScanContainerHeight(){
+	var container = document.getElementById("wlscan_table_container");
+	var menu = document.getElementById("mainMenu");
+	if(!container || !menu)
+		return;
+	var menuBottom = menu.getBoundingClientRect().bottom;
+	var containerTop = container.getBoundingClientRect().top;
+	var h = Math.floor(menuBottom - containerTop - 10);
+	if(h > 660)
+		container.style.height = h + "px";
 }
 
 // sorter [Jerry5_Chang]
@@ -161,7 +175,7 @@ function showSiteTable(){
 
 	document.getElementById("SearchingIcon").style.display = "none";
 
-	htmlCode +='<table style="width:670px;" border="0" cellspacing="0" cellpadding="4" align="center" class="QIS_survey" id="aplist_table">';
+	htmlCode +='<table style="width:670px;table-layout:fixed;" border="0" cellspacing="0" cellpadding="4" align="center" class="QIS_survey" id="aplist_table"><colgroup><col style="width:38%"><col style="width:15%"><col style="width:27%"><col style="width:10%"><col style="width:10%"></colgroup>';
 
 	if(wlc_scan_state != 5){ // on scanning
 		htmlCode +='<tr><td style="text-align:center;font-size:12px; border-collapse: collapse;border:1;" colspan="4"><span style="color:#FFCC00;line-height:25px;"><#APSurvey_action_searching_AP#></span>&nbsp;<img style="margin-top:10px;" src="/images/InternetScan.gif"></td></tr>';
@@ -220,10 +234,8 @@ function showSiteTable(){
 		htmlCode_tmp = htmlCode;
 	}
 
-	if(document.getElementById("wlscan_table_container").scrollHeight > document.getElementById("wlscan_table_container").clientHeight && navigator.userAgent.search("Macintosh") == -1)
-		document.getElementById("wlscan_table").style.marginLeft = "32px";
-	else
-		document.getElementById("wlscan_table").style.marginLeft = "18px";
+	var _scrollbarWidth = document.getElementById("wlscan_table_container").offsetWidth - document.getElementById("wlscan_table_container").clientWidth;
+	document.getElementById("wlscan_table").style.marginLeft = (18 + _scrollbarWidth) + "px";
 
 }
 
@@ -297,7 +309,8 @@ function rescan(){
 			</div>
 
 			<div style="margin-left:18px;margin-top:8px;">
-				<table style="width:670px;" border="0" cellspacing="0" cellpadding="4" align="center" class="QIS_survey">
+				<table style="width:670px;table-layout:fixed;" border="0" cellspacing="0" cellpadding="4" align="center" class="QIS_survey">
+					<colgroup><col style="width:38%"><col style="width:15%"><col style="width:27%"><col style="width:10%"><col style="width:10%"></colgroup>
 					<th onclick="doSorter(1, 'str', true);addBorder(this);" style="cursor:pointer;"><#Wireless_name#></th>
 					<th onclick="doSorter(2, 'num', true);addBorder(this);" width="15%" style="text-align:center;cursor:pointer;line-height:120%;"><#WLANConfig11b_Channel_itemname#></th>
 					<th onclick="doSorter(3, 'str', true);addBorder(this);" width="27%" style="cursor:pointer;"><#QIS_finish_wireless_item2#></th>
