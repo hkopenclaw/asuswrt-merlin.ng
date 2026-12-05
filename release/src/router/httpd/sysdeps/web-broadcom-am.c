@@ -321,6 +321,14 @@ wl_status_array(int eid, webs_t wp, int argc, char_t **argv, int unit)
 	return retval;
 }
 
+/* Lease files hold text from LAN clients, and the page writes it into a script block. */
+static void strip_hostname_chars(char *str)
+{
+	for (; *str; str++)
+		if (strchr("<>&\"'\\\r", *str))
+			*str = '_';
+}
+
 int
 ej_wl_unit_status_array(int eid, webs_t wp, int argc, char_t **argv, int unit)
 {
@@ -567,6 +575,8 @@ sta_list:
 			}
 			if (leaselistptr) free(leaselistptr);
 
+			if (found)
+				strip_hostname_chars(tmp);
 			if ((found) && (str_escape_quotes(hostnameentry, tmp, sizeof(hostnameentry)) == 0 ))
 				strlcpy(hostnameentry, tmp, sizeof(hostnameentry));
 
@@ -743,6 +753,8 @@ sta_list:
 					}
 					if (leaselistptr) free(leaselistptr);
 
+					if (found)
+						strip_hostname_chars(tmp);
 					if ((found) && (str_escape_quotes(hostnameentry, tmp,sizeof(hostnameentry)) == 0 ))
 						strlcpy(hostnameentry, tmp, sizeof(hostnameentry));
 
