@@ -66,14 +66,6 @@
 
 #include <json.h>
 
-/* Lease files hold text from LAN clients, and the pages write it into a script block. */
-static void strip_upnp_chars(char *str, const char *chars)
-{
-	for (; *str; str++)
-		if (strchr(chars, *str))
-			*str = '_';
-}
-
 int
 ej_get_leases_array(int eid, webs_t wp, int argc, char_t **argv)
 {
@@ -130,7 +122,7 @@ ej_get_leases_array(int eid, webs_t wp, int argc, char_t **argv)
 		}
 
 		/* dnsmasq accepts any printable char before '@' in client hostnames */
-		strip_upnp_chars(name, "<>&\"'\\\r");
+		replace_chars(name, JS_UNSAFE_CHARS, '_');
 
 		if (inet_pton(AF_INET6, ipaddr, &addr6) != 0) {
 			/* skip ipv6 leases, they have no hwaddr, but client id */
@@ -276,7 +268,7 @@ ej_get_upnp_array(int eid, webs_t wp, int argc, char_t **argv)
 			"%199[^\n]",
 			proto, eport, iaddr, iport, timestamp, desc) < 5) continue;
 
-		strip_upnp_chars(desc, "<>&");
+		replace_chars(desc, "<>&", '_');
 		if (str_escape_quotes(desc2, desc, sizeof(desc2)) == 0)
 			strlcpy(desc2, desc, sizeof(desc2));
 
@@ -701,7 +693,7 @@ ej_lan_ipv6_network_array(int eid, webs_t wp, int argc, char_t **argv)
 			sprintf(hostname + 29, "...");
 
 		if (strcmp(hostname, "<unknown>"))
-			strip_upnp_chars(hostname, "<>&\"'\\\r");
+			replace_chars(hostname, JS_UNSAFE_CHARS, '_');
 
 		ipaddrs[0] = '\0';
 		p = ipaddrs;
@@ -760,7 +752,7 @@ ej_lan_ipv6_clients_array(int eid, webs_t wp, int argc, char_t **argv)
 
 		if (strlen(hostname) > 32)
 			sprintf(hostname + 29, "...");
-		strip_upnp_chars(hostname, "<>&\"'\\\r");
+		replace_chars(hostname, JS_UNSAFE_CHARS, '_');
 
 		while (ptr && *ptr) {
 			char *next = strsep(&ptr, ",\n");
