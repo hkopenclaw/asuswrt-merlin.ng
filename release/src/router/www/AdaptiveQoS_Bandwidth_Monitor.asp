@@ -20,7 +20,6 @@
 <script type="text/javascript" src="/help.js"></script>
 <script type="text/javascript" src="/general.js"></script>
 <script type="text/javascript" src="/client_function.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/form.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
 <script language="JavaScript" type="text/javascript" src="/js/asus_policy.js"></script>
@@ -1662,13 +1661,13 @@ function getTrafficUnit(){
 												<table align="right">
 													<tr>														
 														<td>
-															<div class="formfonttitle" style="margin-bottom:0px;margin-left:50px;" title="<#Bandwidth_monit_analy_desc#>"><#Bandwidth_monitor_analysis#></div>
+															<div id="apps_analysis_enable_label" class="formfonttitle" style="margin-bottom:0px;margin-left:50px;" title="<#Bandwidth_monit_analy_desc#>"><#Bandwidth_monitor_analysis#></div>
 														</td>
 														
 														<td >
-															<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="apps_analysis_enable"></div>
+															<button type="button" class="css_switch" id="apps_analysis_enable" role="switch" aria-labelledby="apps_analysis_enable_label" aria-checked="false"></button>
 															<script type="text/javascript">
-																$('#apps_analysis_enable').iphoneSwitch('<% nvram_get("apps_analysis"); %>',
+																init_css_switch("apps_analysis_enable", '<% nvram_get("apps_analysis"); %>' == "1",
 																	function(){
 																		switch_control(1);
 																	},

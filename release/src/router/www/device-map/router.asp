@@ -18,7 +18,7 @@
 	<script src="../js/device.js" type="text/javascript"></script>
 	<script src="/validator.js" type="text/javascript"></script>
 	<script src="/help.js" type="text/javascript"></script>
-	<script src="../switcherplugin/jquery.iphone-switch.js"></script>
+	<script src="../general.js" type="text/javascript"></script>
 	<script src="../js/qrcode/jquery.qrcode.min.js"></script>
 </head>
 <body>
@@ -1319,12 +1319,12 @@ function enableSmartConnect(value){
 		</div>
 		<div id="assassin_mode" class="unit-block" style="display:none;">
 			<div class="display-flex flex-a-center flex-j-spaceB">
-				<div>刺客模式</div>
+				<div id="assassin_mode_enable_label">刺客模式</div>
 				<div>
-					<div class="left" style="width:94px; " id="assassin_mode_enable"></div>
+					<button type="button" class="css_switch" id="assassin_mode_enable" role="switch" aria-labelledby="assassin_mode_enable_label" aria-checked="false"></button>
 					<div class="clear"></div>
 					<script type="text/javascript">
-						$('#assassin_mode_enable').iphoneSwitch(assassinMode_enable,
+						init_css_switch("assassin_mode_enable", assassinMode_enable,
 								function() {
 									variable.location_code = 'XX';
 									apply('reboot');

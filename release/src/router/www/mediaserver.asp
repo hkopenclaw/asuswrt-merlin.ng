@@ -17,7 +17,7 @@
 <script type="text/javascript" src="/help.js"></script>
 <script type="text/javascript" src="/validator.js"></script>
 <script type="text/javascript" src="/disk_functions.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
+<script type="text/javascript" src="/general.js"></script>
 <script type="text/javascript" src="/disk_functions.js"></script>
 <script type="text/javascript" src="/form.js"></script>
 <style type="text/css">
@@ -845,12 +845,12 @@ function set_dms_dir(obj){
 					<tr><td colspan="2">iTunes Server</td></tr>
 				</thead>  
    			<tr>
-        	<th><#BasicConfig_EnableiTunesServer_itemname#></th>
+        	<th id="daapd_enable_label"><#BasicConfig_EnableiTunesServer_itemname#></th>
         	<td>
-        			<div class="left" style="width:94px; position:relative; left:3%;" id="radio_daapd_enable"></div>
+        			<button type="button" class="css_switch" id="radio_daapd_enable" role="switch" aria-labelledby="daapd_enable_label" aria-checked="false"></button>
 							<div class="clear"></div>
 							<script type="text/javascript">
-									$('#radio_daapd_enable').iphoneSwitch('<% nvram_get("daapd_enable"); %>', 
+									init_css_switch("radio_daapd_enable", '<% nvram_get("daapd_enable"); %>' == "1",
 										 function() {
 										 	document.form.daapd_friendly_name.parentNode.parentNode.parentNode.style.display = "";										 	
 											document.form.daapd_enable.value = 1;
@@ -877,12 +877,12 @@ function set_dms_dir(obj){
 					<tr><td colspan="2"><#UPnPMediaServer#></td></tr>
 				</thead>
    			<tr>
-        	<th><#DLNA_enable#></th>
+        	<th id="dms_enable_label"><#DLNA_enable#></th>
         	<td>
-        			<div class="left" style="width:94px; position:relative; left:3%;" id="radio_dms_enable"></div>
+        			<button type="button" class="css_switch" id="radio_dms_enable" role="switch" aria-labelledby="dms_enable_label" aria-checked="false"></button>
 							<div class="clear"></div>
 							<script type="text/javascript">
-									$('#radio_dms_enable').iphoneSwitch('<% nvram_get("dms_enable"); %>', 
+									init_css_switch("radio_dms_enable", '<% nvram_get("dms_enable"); %>' == "1",
 										 function() {
 										 	document.form.dms_friendly_name.parentNode.parentNode.parentNode.style.display = "";
 										 	document.form.dms_dir_manual_x[0].parentNode.parentNode.style.display = "";

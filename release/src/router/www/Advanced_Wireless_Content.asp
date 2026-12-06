@@ -24,7 +24,6 @@
 <script type="text/javascript" src="/md5.js"></script>
 <script type="text/javascript" src="/validator.js"></script>
 <script type="text/javascript" src="/js/jquery.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
 <style>
 .warning_msg{
@@ -1352,7 +1351,7 @@ function ajax_wl_edmg_channel(){
 		<div id="lantiq_ready" style="display:none;color:#FC0;margin-left:5px;font-size:13px;">Wireless is setting...</div>
 			<table width="99%" border="1" align="center" cellpadding="4" cellspacing="0" id="WLgeneral" class="FormTable">
 					<tr id="smartcon_enable_field" style="display:none;">
-						<th width="30%"><a class="hintstyle" href="javascript:void(0);" onClick="openHint(0,27);"><#smart_connect_enable#></a></th>
+						<th width="30%" id="smart_connect_enable_label"><a class="hintstyle" href="javascript:void(0);" onClick="openHint(0,27);"><#smart_connect_enable#></a></th>
 					  	<td>
 					    	<div id="smartcon_enable_block" style="display:none;">
 					    		<span style="color:#FFF;" id="smart_connect_enable_word">&nbsp;&nbsp;</span>
@@ -1360,7 +1359,7 @@ function ajax_wl_edmg_channel(){
 					    		<br>
 					    	</div>
 								
-					    	<div id="radio_smartcon_enable" class="left" style="width: 94px;display:table-cell;"></div><div id="smartcon_rule_link" style="display:table-cell; vertical-align: middle;"><a href="Advanced_Smart_Connect.asp" style="font-family:Lucida Console;color:#FC0;text-decoration:underline;cursor:pointer;"><#smart_connect_rule#></a></div>
+					    	<button type="button" class="css_switch" id="radio_smartcon_enable" role="switch" aria-labelledby="smart_connect_enable_label" aria-checked="false"></button><div id="smartcon_rule_link" style="display:table-cell; vertical-align: middle;"><a href="Advanced_Smart_Connect.asp" style="font-family:Lucida Console;color:#FC0;text-decoration:underline;cursor:pointer;"><#smart_connect_rule#></a></div>
 								<div class="clear"></div>					
 								<script type="text/javascript">
 										var flag = '<% get_parameter("flag"); %>';
@@ -1371,7 +1370,7 @@ function ajax_wl_edmg_channel(){
 									else
 										smart_connect_flag_t = flag;
 
-										$('#radio_smartcon_enable').iphoneSwitch( smart_connect_flag_t > 0, 
+										init_css_switch("radio_smartcon_enable", smart_connect_flag_t > 0, 
 										 function() {
 											if(based_modelid != "RT-AC5300" && based_modelid != "GT-AC5300" && based_modelid !="RT-AC3200" && based_modelid != "RT-AC88U" && based_modelid != "RT-AC86U" && based_modelid != "GT-AC2900" && based_modelid != "RT-AC3100" && based_modelid != "BLUECAVE" && based_modelid != "MAP-AC1750"  && based_modelid != "RT-AC95U" && based_modelid != "RT-AX89U" && based_modelid != "GT-AXY16000")
 												enableSmartCon(1);

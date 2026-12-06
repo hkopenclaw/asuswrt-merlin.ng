@@ -20,7 +20,6 @@
 <script type="text/javascript" src="/help.js"></script>
 <script type="text/javascript" src="/general.js"></script>
 <script type="text/javascript" src="/client_function.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/popup.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
 <script language="JavaScript" type="text/javascript" src="/js/asus_policy.js"></script>
@@ -1564,16 +1563,16 @@ function setUnit(unit){
 										<table width="100%">
 											<tr>
 												<td class="formfonttitle" align="left">
-													<div><#Traffic_Analyzer#> - <#Statistic#></div>
+													<div id="traffic_analysis_enable_label"><#Traffic_Analyzer#> - <#Statistic#></div>
 												</td>
 												<td>
 													<div>
 														<table align="right">
 															<tr>
 																<td >
-																	<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="traffic_analysis_enable"></div>
+																	<button type="button" class="css_switch" id="traffic_analysis_enable" role="switch" aria-labelledby="traffic_analysis_enable_label" aria-checked="false"></button>
 																	<script type="text/javascript">
-																		$('#traffic_analysis_enable').iphoneSwitch('<% nvram_get("bwdpi_db_enable"); %>',
+																		init_css_switch("traffic_analysis_enable", '<% nvram_get("bwdpi_db_enable"); %>' == "1",
 																			function(){
 																				switch_control(1);
 																			},

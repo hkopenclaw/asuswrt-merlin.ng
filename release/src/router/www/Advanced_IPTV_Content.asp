@@ -18,7 +18,6 @@
 <script type="text/javascript" src="help.js"></script>
 <script type="text/javascript" src="validator.js"></script>
 <script type="text/javaScript" src="/js/jquery.js"></script>
-<script type="text/javascript" src="switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
 
 <style>
@@ -1311,7 +1310,8 @@ function change_wan_type(wan_type){
 
 function change_wan_dhcp_enable(wan_dhcpenable_flag){
 	if(wan_dhcpenable_flag == "0"){
-		$('#dns_switch').find('.iphone_switch').animate({backgroundPosition: -37}, "slow");
+		document.getElementById("dns_switch").classList.remove("on");
+		document.getElementById("dns_switch").setAttribute("aria-checked", "false");
 		curState = "0";
 		document.form.wan_dnsenable_x_now.value = "0";
 		document.getElementById("dns_switch").style.pointerEvents = 'none';
@@ -1327,21 +1327,25 @@ var curWandhcpState = "";
 function set_wandhcp_switch(wan_dhcpenable_flag){
 	if(wan_dhcpenable_flag == "0"){
 		curWandhcpState = "0";
-		$('#wandhcp_switch').find('.iphone_switch').animate({backgroundPosition: -37}, "fast");
+		document.getElementById("wandhcp_switch").classList.remove("on");
+		document.getElementById("wandhcp_switch").setAttribute("aria-checked", "false");
 	}
 	else if(wan_dhcpenable_flag == "1"){
 		curWandhcpState = "1";
-		$('#wandhcp_switch').find('.iphone_switch').animate({backgroundPosition: 0}, "fast");
+		document.getElementById("wandhcp_switch").classList.add("on");
+		document.getElementById("wandhcp_switch").setAttribute("aria-checked", "true");
 	}
 }
 
 function set_dns_switch(wan_dnsenable_flag){
 	if(wan_dnsenable_flag == "0"){
-		$('#dns_switch').find('.iphone_switch').animate({backgroundPosition: -37}, "fast");
+		document.getElementById("dns_switch").classList.remove("on");
+		document.getElementById("dns_switch").setAttribute("aria-checked", "false");
 		curState = "0";
 	}
 	else if(wan_dnsenable_flag == "1"){
-		$('#dns_switch').find('.iphone_switch').animate({backgroundPosition: 0}, "fast");
+		document.getElementById("dns_switch").classList.add("on");
+		document.getElementById("dns_switch").setAttribute("aria-checked", "true");
 		curState = "1";
 	}
 }
@@ -1580,32 +1584,31 @@ function change_switch_stb(switch_stb_x){
 					</tr>
 				</thead>
 				<tr id="wan_dhcp_tr">
-					<th><#Layer3Forwarding_x_DHCPClient_itemname#></th>
+					<th id="wandhcp_switch_label"><#Layer3Forwarding_x_DHCPClient_itemname#></th>
 					<td>
-						<div class="left" style="width:94px; float:left;" id="wandhcp_switch"></div>
-						<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
-							<script type="text/javascript">
-								$('#wandhcp_switch').iphoneSwitch(document.form.wan_dhcpenable_x_now.value,
-									function() {
-										curWandhcpState = "1";
-										document.form.wan_dhcpenable_x_now.value = "1";
-										inputCtrl(document.form.wan_ipaddr_x_now, 0);
-										inputCtrl(document.form.wan_netmask_x_now, 0);
-										inputCtrl(document.form.wan_gateway_x_now, 0);
-										change_wan_dhcp_enable("1")
-										return true;
-									},
-									function() {
-										curWandhcpState = "0";
-										document.form.wan_dhcpenable_x_now.value = "0";
-										inputCtrl(document.form.wan_ipaddr_x_now, 1);
-										inputCtrl(document.form.wan_netmask_x_now, 1);
-										inputCtrl(document.form.wan_gateway_x_now, 1);
-										change_wan_dhcp_enable("0");
-										return true;
-									}
-								);
-							</script>
+						<button type="button" class="css_switch" id="wandhcp_switch" role="switch" aria-labelledby="wandhcp_switch_label" aria-checked="false"></button>
+						<script type="text/javascript">
+							init_css_switch("wandhcp_switch", document.form.wan_dhcpenable_x_now.value,
+								function() {
+									curWandhcpState = "1";
+									document.form.wan_dhcpenable_x_now.value = "1";
+									inputCtrl(document.form.wan_ipaddr_x_now, 0);
+									inputCtrl(document.form.wan_netmask_x_now, 0);
+									inputCtrl(document.form.wan_gateway_x_now, 0);
+									change_wan_dhcp_enable("1")
+									return true;
+								},
+								function() {
+									curWandhcpState = "0";
+									document.form.wan_dhcpenable_x_now.value = "0";
+									inputCtrl(document.form.wan_ipaddr_x_now, 1);
+									inputCtrl(document.form.wan_netmask_x_now, 1);
+									inputCtrl(document.form.wan_gateway_x_now, 1);
+									change_wan_dhcp_enable("0");
+									return true;
+								}
+							);
+						</script>
 					</td>
 				</tr>
 				<tr>
@@ -1632,28 +1635,27 @@ function change_switch_stb(switch_stb_x){
             	</tr>
           		</thead>
          		<tr id="dnsenable_tr">
-            		<th><a class="hintstyle" href="javascript:void(0);" onClick="openHint(7,12);"><#IPConnection_x_DNSServerEnable_itemname#></a></th>
+            		<th id="dns_switch_label"><a class="hintstyle" href="javascript:void(0);" onClick="openHint(7,12);"><#IPConnection_x_DNSServerEnable_itemname#></a></th>
 					<td>
-						<div class="left" style="width:94px; float:left;" id="dns_switch"></div>
-						<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden"></div>
-							<script type="text/javascript">
-								$('#dns_switch').iphoneSwitch(document.form.wan_dnsenable_x_now.value, 
-									function() {
-										curState = "1";
-										document.form.wan_dnsenable_x_now.value = "1";
-										inputCtrl(document.form.wan_dns1_x_now, 0);
-										inputCtrl(document.form.wan_dns2_x_now, 0);
-										return true;
-									},
-									function() {
-										curState = "0";
-										document.form.wan_dnsenable_x_now.value = "0";
-										inputCtrl(document.form.wan_dns1_x_now, 1);
-										inputCtrl(document.form.wan_dns2_x_now, 1);
-										return true;
-									}
-								);
-							</script>
+						<button type="button" class="css_switch" id="dns_switch" role="switch" aria-labelledby="dns_switch_label" aria-checked="false"></button>
+						<script type="text/javascript">
+							init_css_switch("dns_switch", document.form.wan_dnsenable_x_now.value,
+								function() {
+									curState = "1";
+									document.form.wan_dnsenable_x_now.value = "1";
+									inputCtrl(document.form.wan_dns1_x_now, 0);
+									inputCtrl(document.form.wan_dns2_x_now, 0);
+									return true;
+								},
+								function() {
+									curState = "0";
+									document.form.wan_dnsenable_x_now.value = "0";
+									inputCtrl(document.form.wan_dns1_x_now, 1);
+									inputCtrl(document.form.wan_dns2_x_now, 1);
+									return true;
+								}
+							);
+						</script>
 						<div id="yadns_hint" style="display:none;"></div>
 					</td>
           		</tr>

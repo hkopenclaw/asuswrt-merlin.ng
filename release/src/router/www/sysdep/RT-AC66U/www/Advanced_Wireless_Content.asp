@@ -27,7 +27,6 @@
 <script type="text/javascript" src="/md5.js"></script>
 <script type="text/javascript" src="/chanspec.js"></script>
 <script type="text/javascript" src="/validator.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <style>
 .warning_msg{
 	color: #FC0;
@@ -2876,7 +2875,7 @@ function gen_fronthaul_ap(_value){
 		
 			<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" id="WLgeneral" class="FormTable">
 			<tr id="smartcon_enable_field" style="display:none;">
-				<th width="30%"><a class="hintstyle" href="javascript:void(0);" onClick="openHint(0,27);"><#smart_connect_enable#></a></th>
+				<th width="30%" id="smart_connect_enable_label"><a class="hintstyle" href="javascript:void(0);" onClick="openHint(0,27);"><#smart_connect_enable#></a></th>
 			  	<td>
 			    	<div id="smartcon_enable_block" style="display:none;">
 			    		<span style="color:#FFF;" id="smart_connect_enable_word">&nbsp;&nbsp;</span>
@@ -2884,13 +2883,13 @@ function gen_fronthaul_ap(_value){
 			    		<br>
 			    	</div>
 						
-			    	<div id="radio_smartcon_enable" class="left" style="width: 94px;display:table-cell;"></div><div id="smartcon_rule_link" style="display:table-cell; vertical-align: middle;"><a href="Advanced_Smart_Connect.asp" class="sc_rule_link btn_subusage"><#smart_connect_rule#></a></div>
+			    	<button type="button" class="css_switch" id="radio_smartcon_enable" role="switch" aria-labelledby="smart_connect_enable_label" aria-checked="false"></button><div id="smartcon_rule_link" style="display:table-cell; vertical-align: middle;"><a href="Advanced_Smart_Connect.asp" class="sc_rule_link btn_subusage"><#smart_connect_rule#></a></div>
 						<div class="clear"></div>					
 						<script type="text/javascript">
 								var flag = '<% get_parameter("flag"); %>';
 								var smart_connect_flag_t = (flag=='')?document.form.smart_connect_x.value:flag;
 
-								$('#radio_smartcon_enable').iphoneSwitch( smart_connect_flag_t > 0, 
+								init_css_switch("radio_smartcon_enable", smart_connect_flag_t > 0, 
 								 function() {
 										if(document.form.smart_connect_t.value)
 											enableSmartCon(document.form.smart_connect_t.value);

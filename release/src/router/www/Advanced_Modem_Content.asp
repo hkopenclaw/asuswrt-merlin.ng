@@ -57,7 +57,6 @@
 <script type="text/javascript" src="/help.js"></script>
 <script type="text/javascript" src="/wcdma_list.js"></script>
 <script type="text/javaScript" src="/js/jquery.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/validator.js"></script>
 <script>
 
@@ -151,7 +150,7 @@ function initial(){
 	if(!dualWAN_support)
 		document.form.wans_dualwan.disalbed = true;
 
-	$('#usb_modem_switch').iphoneSwitch(usb_modem_enable,
+	init_css_switch("usb_modem_switch", usb_modem_enable,
 		function() {
 			if(dualWAN_support)
 				document.form.wans_dualwan.value = wans_dualwan_array[0]+" usb";
@@ -744,10 +743,9 @@ function change_apn_mode(apn_mode){//0: Manual  1: Automatic
 					</thead>
 
 					<tr>
-						<th><#enable_usb_mode#></th>
+						<th id="usb_modem_switch_label"><#enable_usb_mode#></th>
 						<td>
-							<div class="left" style="width:94px; float:left; cursor:pointer;" id="usb_modem_switch"></div>
-							<div class="clear" style="height:32px; width:74px; position: relative; overflow: hidden"></div>
+							<button type="button" class="css_switch" id="usb_modem_switch" role="switch" aria-labelledby="usb_modem_switch_label" aria-checked="false"></button>
 						</td>
 					</tr>
 

@@ -18,7 +18,6 @@
 <script type="text/javascript" src="/general.js"></script>
 <script type="text/javascript" src="/help.js"></script>
 <script type="text/javascript" src="/js/jquery.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/form.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
 <script type="text/javascript" src="/js/asus_policy.js?v=4"></script>
@@ -1471,21 +1470,19 @@ function shadeHandle(flag){
 									<div style="margin:10px;">
 										<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3"  class="FormTable">
 											<tr>
-												<th><#CTL_Enabled#> <#AiProtection_title#></th>
+												<th id="wrs_protect_enable_label"><#CTL_Enabled#> <#AiProtection_title#></th>
 												<td>
-													<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="radio_protection_enable"></div>
-													<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
-														<script type="text/javascript">
-															$('#radio_protection_enable').iphoneSwitch('<% nvram_get("wrs_protect_enable"); %>',
-																function(){
-																	switch_control(1);
-																},
-																function(){
-																	switch_control(0);
-																}
-															);
-														</script>
-													</div>
+													<button type="button" class="css_switch" id="radio_protection_enable" role="switch" aria-labelledby="wrs_protect_enable_label" aria-checked="false"></button>
+													<script type="text/javascript">
+														init_css_switch("radio_protection_enable", '<% nvram_get("wrs_protect_enable"); %>' == "1",
+															function(){
+																switch_control(1);
+															},
+															function(){
+																switch_control(0);
+															}
+														);
+													</script>
 												</td>
 											</tr>
 										</table>
@@ -1532,7 +1529,7 @@ function shadeHandle(flag){
 												</td>
 												<td style="padding:10px;cursor:pointer;" onclick="location.href='AiProtection_MaliciousSitesBlocking.asp'">
 													<div>
-														<div style="font-size:18px;text-shadow:1px 1px 0px black;"><#AiProtection_sites_blocking#></div>
+														<div id="wrs_mals_enable_label" style="font-size:18px;text-shadow:1px 1px 0px black;"><#AiProtection_sites_blocking#></div>
 														<div style="font-size: 14px;color:#FC0;height:auto;padding-top:5px;"><#AiProtection_sites_block_desc#></div>
 													</div>
 												</td>
@@ -1540,23 +1537,21 @@ function shadeHandle(flag){
 													<div class="line_vertical"></div>
 												</td>
 												<td style="width:20%;">
-													<div style="position:relative;">
+													<div style="position:relative; text-align:center;">
 														<div id="mals_shade" class="shadow"></div>
-														<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="radio_mals_enable"></div>
-														<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
-															<script type="text/javascript">
-																$('#radio_mals_enable').iphoneSwitch('<% nvram_get("wrs_mals_enable"); %>',
-																	function(){
-																		document.form.wrs_mals_enable.value = 1;
-																		applyRule();
-																	},
-																	function(){
-																		document.form.wrs_mals_enable.value = 0;
-																		applyRule();
-																	}
-																);
-															</script>
-														</div>
+														<button type="button" class="css_switch" id="radio_mals_enable" role="switch" aria-labelledby="wrs_mals_enable_label" aria-checked="false"></button>
+														<script type="text/javascript">
+															init_css_switch("radio_mals_enable", '<% nvram_get("wrs_mals_enable"); %>' == "1",
+																function(){
+																	document.form.wrs_mals_enable.value = 1;
+																	applyRule();
+																},
+																function(){
+																	document.form.wrs_mals_enable.value = 0;
+																	applyRule();
+																}
+															);
+														</script>
 													</div>
 												</td>
 												<td >
@@ -1585,7 +1580,7 @@ function shadeHandle(flag){
 												</td>
 												<td style="padding:10px;cursor:pointer;" onclick="location.href='AiProtection_IntrusionPreventionSystem.asp'">
 													<div>
-														<div style="font-size:18px;text-shadow:1px 1px 0px black;"><#AiProtection_two-way_IPS#></div>
+														<div id="wrs_vp_enable_label" style="font-size:18px;text-shadow:1px 1px 0px black;"><#AiProtection_two-way_IPS#></div>
 														<div style="font-size: 14px;color:#FC0;height:auto;padding-top:5px;"><#AiProtection_two-way_IPS_desc#></div>
 													</div>
 												</td>
@@ -1593,23 +1588,21 @@ function shadeHandle(flag){
 													<div class="line_vertical"></div>
 												</td>
 												<td style="width:20%;">
-													<div style="position:relative">
+													<div style="position:relative; text-align:center;">
 														<div id="vp_shade" class="shadow"></div>
-														<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="radio_vp_enable"></div>
-														<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
-															<script type="text/javascript">
-																$('#radio_vp_enable').iphoneSwitch('<% nvram_get("wrs_vp_enable"); %>',
-																	function(){
-																		document.form.wrs_vp_enable.value = 1;
-																		applyRule();
-																	},
-																	function(){
-																		document.form.wrs_vp_enable.value = 0;
-																		applyRule();
-																	}
-																);
-															</script>
-														</div>
+														<button type="button" class="css_switch" id="radio_vp_enable" role="switch" aria-labelledby="wrs_vp_enable_label" aria-checked="false"></button>
+														<script type="text/javascript">
+															init_css_switch("radio_vp_enable", '<% nvram_get("wrs_vp_enable"); %>' == "1",
+																function(){
+																	document.form.wrs_vp_enable.value = 1;
+																	applyRule();
+																},
+																function(){
+																	document.form.wrs_vp_enable.value = 0;
+																	applyRule();
+																}
+															);
+														</script>
 													</div>
 												</td>
 												<td >
@@ -1636,30 +1629,28 @@ function shadeHandle(flag){
 													<div style="height:120px;" class="line_vertical line_1"></div>
 												</td>
 												<td style="padding:10px;cursor:pointer" onclick="location.href='AiProtection_InfectedDevicePreventBlock.asp'">
-													<div style="font-size:18px;text-shadow:1px 1px 0px black;"><#AiProtection_detection_blocking#></div>
+													<div id="wrs_cc_enable_label" style="font-size:18px;text-shadow:1px 1px 0px black;"><#AiProtection_detection_blocking#></div>
 													<div style="font-size: 14px;color:#FC0;height:auto;;padding-top:5px;"><#AiProtection_detection_block_desc#></div>
 												</td>
 												 <td>
 													<div class="line_vertical"></div>
 												</td>
 												<td style="width:20%;">
-													<div style="position:relative">
+													<div style="position:relative; text-align:center;">
 														<div id="cc_shade" class="shadow"></div>
-														<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="radio_cc_enable"></div>
-														<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
-															<script type="text/javascript">
-																$('#radio_cc_enable').iphoneSwitch('<% nvram_get("wrs_cc_enable"); %>',
-																	function(){
-																		document.form.wrs_cc_enable.value = 1;
-																		applyRule();
-																	},
-																	function(){
-																		document.form.wrs_cc_enable.value = 0;
-																		applyRule();
-																	}
-																);
-															</script>
-														</div>
+														<button type="button" class="css_switch" id="radio_cc_enable" role="switch" aria-labelledby="wrs_cc_enable_label" aria-checked="false"></button>
+														<script type="text/javascript">
+															init_css_switch("radio_cc_enable", '<% nvram_get("wrs_cc_enable"); %>' == "1",
+																function(){
+																	document.form.wrs_cc_enable.value = 1;
+																	applyRule();
+																},
+																function(){
+																	document.form.wrs_cc_enable.value = 0;
+																	applyRule();
+																}
+															);
+														</script>
 													</div>
 												</td>
 												<td>

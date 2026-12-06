@@ -83,7 +83,6 @@
 <script language="JavaScript" type="text/javascript" src="/validator.js"></script>
 <script language="JavaScript" type="text/javascript" src="/popup.js"></script>
 <script language="JavaScript" type="text/javascript" src="/js/confirm_block.js"></script>
-<script language="JavaScript" type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script language="JavaScript" type="text/javascript" src="/form.js"></script>
 <script language="JavaScript" type="text/javascript" src="/js/httpApi.js"></script>
 <script language="JavaScript" type="text/javascript" src="/js/asus_policy.js"></script>
@@ -1362,11 +1361,11 @@ function toggle_fw_check(state) {
 			</tr>	
 			</thead>
 			<tr>
-				<th><#FW_auto_upgrade#></th>
+				<th id="switch_webs_update_enable_label"><#FW_auto_upgrade#></th>
 				<td>
-					<div align="center" class="left" style="width:75px; float:left; cursor:pointer;" id="switch_webs_update_enable"></div>
+					<button type="button" class="css_switch" id="switch_webs_update_enable" role="switch" aria-labelledby="switch_webs_update_enable_label" aria-checked="false"></button>
 					<script type="text/javascript">
-					$('#switch_webs_update_enable').iphoneSwitch('<% nvram_get("webs_update_enable"); %>',
+					init_css_switch("switch_webs_update_enable", '<% nvram_get("webs_update_enable"); %>' == "1",
 						function(){
 							if(policy_status.PP==0||policy_status.PP_time==""){
                                 const policyModal = new PolicyModalComponent({
@@ -1419,11 +1418,11 @@ function toggle_fw_check(state) {
 			</tr>
 			</thead>
 			<tr>
-				<th><#Secur_Stab_auto_upgrade#></th>
+				<th id="switch_security_update_enable_label"><#Secur_Stab_auto_upgrade#></th>
 				<td>
-					<div align="center" class="left" style="width:75px; float:left; cursor:pointer;" id="switch_security_update_enable"></div>
+					<button type="button" class="css_switch" id="switch_security_update_enable" role="switch" aria-labelledby="switch_security_update_enable_label" aria-checked="false"></button>
 					<script type="text/javascript">
-					$('#switch_security_update_enable').iphoneSwitch(httpApi.securityUpdate.get(),
+					init_css_switch("switch_security_update_enable", httpApi.securityUpdate.get(),
 						function(){
                             //on
 							if(policy_status.PP==0||policy_status.PP_time==""){

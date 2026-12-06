@@ -19,7 +19,6 @@
 <script type="text/javascript" src="/help.js"></script>
 <script type="text/javascript" src="js/jquery.js"></script>
 <script type="text/javascript" src="/validator.js"></script>
-<script language="JavaScript" type="text/javascript" src="switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
 <script type="text/javascript" language="JavaScript" src="/js/table/table.js"></script>
 <style>
@@ -120,7 +119,6 @@ function set_ig_config(_status){
 	if(_status == "0"){
 		var confirmFlag = confirm("Turn off feature will make all Instant Guard clients disconnect. You can turn on the feature again by clicking connection button on Instant Guard app.\n<#Setting_factorydefault_hint2#>");/*untranslated*/
 		if(!confirmFlag){
-			$('#radio_IG_enable').find('.iphone_switch').animate({backgroundPosition: 0}, "slow");
 			curState = "1";
 			return false;
 		}
@@ -216,22 +214,18 @@ function update_ipsec_conn(){
 										</tr>
 										</thead>
 										<tr>
-											<th><#Instant_Guard_title#></th>
+											<th id="ipsec_ig_enable_label"><#Instant_Guard_title#></th>
 											<td>
-												<div align="center" class="left" style="float:left;cursor:pointer;" id="radio_IG_enable"></div>
-												<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden;"></div>
+												<button type="button" class="css_switch" id="radio_IG_enable" role="switch" aria-labelledby="ipsec_ig_enable_label" aria-checked="false"></button>
 												<script type="text/javascript">
-												$('#radio_IG_enable').iphoneSwitch('<% nvram_get("ipsec_ig_enable"); %>',
+												init_css_switch("radio_IG_enable", '<% nvram_get("ipsec_ig_enable"); %>' == "1",
 													function() {
 														curState = "1";
 														set_ig_config(1);
 													},
 													function() {
 														curState = "0";
-														set_ig_config(0);
-													},
-													{
-														switch_on_container_path: '/switcherplugin/iphone_switch_container_off.png'
+														return set_ig_config(0);
 													}
 												);
 											</script>

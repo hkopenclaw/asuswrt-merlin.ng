@@ -61,7 +61,6 @@ function initial(){
 			addNewScript("/validator.js");
 			addNewScript("/disk_functions.js");
 			addNewScript("/form.js");
-			addNewScript("/switcherplugin/jquery.iphone-switch.js");
 			change_tab(1);
 		}, 100);
 	});

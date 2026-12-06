@@ -22,7 +22,7 @@
 <script type="text/javascript" src="/popup.js"></script>
 <script type="text/javascript" src="/help.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
+<script type="text/javascript" src="/general.js"></script>
 <style type="text/css">
 .printerServer_table{
 	width:740px;
@@ -172,12 +172,11 @@ function showMethod(flag1, flag2){
 								<tr>
 									<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3"  class="FormTable">
 											<tr>
-												<th><#Network_Printer_Server#></th>
+												<th id="network_printer_enable_label"><#Network_Printer_Server#></th>
 												<td>
-												<div class="left" style="width:94px; float:left; cursor:pointer;" id="network_printer_enable"></div>
-												<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
+												<button type="button" class="css_switch" id="network_printer_enable" role="switch" aria-labelledby="network_printer_enable_label" aria-checked="false"></button>
 												<script type="text/javascript">
-													$('#network_printer_enable').iphoneSwitch(document.form.usb_printer.value,
+													init_css_switch("network_printer_enable", document.form.usb_printer.value == "1",
 														function() {
 															document.form.usb_printer.value = "1";
 															showLoading();
@@ -190,7 +189,6 @@ function showMethod(flag1, flag2){
 														}
 													);
 												</script>
-												</div>
 												</td>
 											</tr>
 									</table>

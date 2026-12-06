@@ -19,7 +19,6 @@
 <script type="text/javascript" src="/general.js"></script>
 <script type="text/javascript" src="/popup.js"></script>
 <script type="text/javascript" src="/client_function.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
 <script language="JavaScript" type="text/javascript" src="/js/asus_policy.js"></script>
 <style>
@@ -484,11 +483,11 @@ function export_CSV(export_array) {
 									</div>
 									<div style="margin:5px">
 										<table style="margin-left:0px;" width="95%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">
-											<th><#Adaptive_History#></th>
+											<th id="bwdpi_wh_enable_label"><#Adaptive_History#></th>
 											<td>
-												<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="bwdpi_wh_enable"></div>
+												<button type="button" class="css_switch" id="bwdpi_wh_enable_switch" role="switch" aria-labelledby="bwdpi_wh_enable_label" aria-checked="false"></button>
 															<script type="text/javascript">
-																$('#bwdpi_wh_enable').iphoneSwitch('<% nvram_get("bwdpi_wh_enable"); %>',
+																init_css_switch("bwdpi_wh_enable_switch", '<% nvram_get("bwdpi_wh_enable"); %>' == "1",
 																	function(){
 																		switch_control(1);
 																	},

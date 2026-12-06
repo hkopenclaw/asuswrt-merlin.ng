@@ -19,7 +19,6 @@
 <script type="text/javascript" src="validator.js"></script>
 <script type="text/javascript" src="js/jquery.js"></script>
 <script type="text/javascript" src="form.js"></script>
-<script type="text/javascript" src="switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="client_function.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
 <script language="JavaScript" type="text/javascript" src="/js/asus_policy.js"></script>
@@ -911,39 +910,35 @@ function switch_control(_status){
 			<!--=====Beginning of Main Content=====-->
 								<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3"  class="FormTable">
 									<tr>
-										<th><#AiProtection_filter#></th>
+										<th id="wrs_enable_label"><#AiProtection_filter#></th>
 										<td>
-											<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="radio_web_restrict_enable"></div>
-											<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
-												<script type="text/javascript">
-													$('#radio_web_restrict_enable').iphoneSwitch('<% nvram_get("wrs_enable"); %>',
-														function(){
-															switch_control(1);
-														},
-														function(){
-															switch_control(0);
-														}
-													);
-												</script>
-											</div>
+											<button type="button" class="css_switch" id="radio_web_restrict_enable" role="switch" aria-labelledby="wrs_enable_label" aria-checked="false"></button>
+											<script type="text/javascript">
+												init_css_switch("radio_web_restrict_enable", '<% nvram_get("wrs_enable"); %>' == "1",
+													function(){
+														switch_control(1);
+													},
+													function(){
+														switch_control(0);
+													}
+												);
+											</script>
 										</td>
 									</tr>
 									<tr style="display:none;">
-										<th>Enable Block Notification page</th>
+										<th id="block_notification_enable_label">Enable Block Notification page</th>
 										<td>
-											<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="block_notification_enable"></div>
-											<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
-												<script type="text/javascript">
-													$('#block_notification_enable').iphoneSwitch('<% nvram_get(""); %>',
-														function(){
+											<button type="button" class="css_switch" id="block_notification_enable" role="switch" aria-labelledby="block_notification_enable_label" aria-checked="false"></button>
+											<script type="text/javascript">
+												init_css_switch("block_notification_enable", '<% nvram_get(""); %>' == "1",
+													function(){
 
-														},
-														function(){
+													},
+													function(){
 
-														}
-													);
-												</script>
-											</div>
+													}
+												);
+											</script>
 										</td>
 									</tr>
 								</table>

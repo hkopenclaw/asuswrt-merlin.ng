@@ -3,7 +3,8 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <script src="/js/httpApi.js"></script>
 <script src="/js/jquery.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
+<script type="text/javascript" src="/general.js"></script>
+<link rel="stylesheet" type="text/css" href="/form_style.css">
 <style>
 body{
 	margin: 0;
@@ -442,10 +443,9 @@ function show_tencent_login(show){
 				</div>
 				<div class="tencent_switch_div">
 					<div id="switch_mask"></div>
-					<div class="left" style="cursor:pointer;" id="tencent_qmacc_enable"></div>
-					<div class="iphone_switch_container">
+					<button type="button" class="css_switch" id="tencent_qmacc_enable" role="switch" aria-checked="false"></button>
 					<script type="text/javascript">
-						$('#tencent_qmacc_enable').iphoneSwitch(orig_tencent_qmacc_enable,
+						init_css_switch("tencent_qmacc_enable", orig_tencent_qmacc_enable,
 							function() {
 								if(cur_eula_check == "1"){
 									httpApi.nvramSet({
@@ -466,7 +466,7 @@ function show_tencent_login(show){
 									curState = "1";
 								}
 								else{
-									$('#tencent_qmacc_enable').find('.iphone_switch').animate({backgroundPosition: -37}, "slow");
+									return false;
 								}
 							},
 							function() {
@@ -485,12 +485,11 @@ function show_tencent_login(show){
 									curState = "0";
 								}
 								else{
-									$('#tencent_qmacc_enable').find('.iphone_switch').animate({backgroundPosition: 0}, "slow");
+									return false;
 								}
 							}
 						);
 					</script>
-					</div>
 				</div>
 			</div>
 			<div style="flex-grow: 1;">

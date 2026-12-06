@@ -19,7 +19,6 @@
 <script language="JavaScript" type="text/javascript" src="/general.js"></script>
 <script language="JavaScript" type="text/javascript" src="/popup.js"></script>
 <script language="JavaScript" type="text/javascript" src="/validator.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script language="JavaScript" type="text/javascript" src="/form.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
 <style>
@@ -909,11 +908,11 @@ function check_vpn_conflict() {		//if conflict with LAN ip & DHCP ip pool & stat
 										</tr>
 										</thead>
 										<tr>
-											<th><#vpn_enable#></th>
+											<th id="radio_VPNServer_enable_label"><#vpn_enable#></th>
 											<td>
-												<div align="center" class="left" style="width:94px; float:left; cursor:pointer;" id="radio_VPNServer_enable"></div>												
+												<button type="button" class="css_switch" id="radio_VPNServer_enable" role="switch" aria-labelledby="radio_VPNServer_enable_label" aria-checked="false"></button>
 												<script type="text/javascript">
-													$('#radio_VPNServer_enable').iphoneSwitch('<% nvram_get("pptpd_enable"); %>',
+													init_css_switch("radio_VPNServer_enable", '<% nvram_get("pptpd_enable"); %>' == "1",
 													function(){
 														document.form.pptpd_enable.value = "1";
 														formShowAndHide(1, "pptpd");						

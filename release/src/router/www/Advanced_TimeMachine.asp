@@ -20,7 +20,6 @@
 <script type="text/javascript" src="/help.js"></script>
 <script type="text/javascript" src="/validator.js"></script>
 <script type="text/javascript" src="/disk_functions.js"></script>
-<script type="text/javascript" src="/switcherplugin/jquery.iphone-switch.js"></script>
 <script type="text/javascript" src="/form.js"></script>
 <script type="text/javascript" src="/js/httpApi.js"></script>
 <style>
@@ -295,12 +294,11 @@ function applyRule(){
 						</tr>
 						</thead>
 						<tr>
-							<th><#TimeMach_enable#></th>
+							<th id="radio_timemachine_enable_label"><#TimeMach_enable#></th>
 							<td>
-								<div class="left" style="width:94px; float:left; cursor:pointer;" id="radio_timemachine_enable"></div>
-								<div class="iphone_switch_container" style="height:32px; width:74px; position: relative; overflow: hidden">
+								<button type="button" class="css_switch" id="radio_timemachine_enable" role="switch" aria-labelledby="radio_timemachine_enable_label" aria-checked="false"></button>
 								<script type="text/javascript">
-									$('#radio_timemachine_enable').iphoneSwitch('<% nvram_get("timemachine_enable"); %>',
+									init_css_switch("radio_timemachine_enable", '<% nvram_get("timemachine_enable"); %>' == "1",
 										 function() {
 											document.form.timemachine_enable.value = "1";
 											$("#backupPath_tr").fadeIn(500);
@@ -313,7 +311,6 @@ function applyRule(){
 										 }
 									);
 								</script>
-								</div>
 
 							</td>
 						</tr>
