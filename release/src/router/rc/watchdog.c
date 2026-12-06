@@ -6969,6 +6969,10 @@ void ddns_check(void)
 	if (!nvram_get_int("ddns_enable_x"))
 		return;
 
+	/* Nor with a hostname that start_ddns() rejects as invalid */
+	if (!nvram_match("ddns_hostname_x", "") && !is_valid_domainname(nvram_safe_get("ddns_hostname_x")))
+		return;
+
 #if defined(RTCONFIG_DUALWAN)
 	if (nvram_match("wans_mode", "lb")) {
 		int ddns_wan_unit = nvram_get_int("ddns_wan_unit");
