@@ -304,7 +304,6 @@ int ej_show_sysinfo(int eid, webs_t wp, int argc, char_t ** argv)
 		} else if(strcmp(type,"memory.simple.used") == 0) {
 			read_meminfo(&mem);
 			write_kb_or_qq(result, mem[MI_MemTotal] - meminfo_compute_simple_free(&mem));
-		}
 		} else if(strcmp(type,"cpu.load.1") == 0) {
 			sysinfo(&sys);
 			sprintf(result,"%.2f",(sys.loads[0] / (float)(1<<SI_LOAD_SHIFT)));
