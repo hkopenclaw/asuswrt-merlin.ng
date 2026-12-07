@@ -1,6 +1,125 @@
 Asuswrt-Merlin Changelog
 ========================
 
+386.14_10 (08-Dec-2026) - UNOFFICIAL custom build
+  - NOTE: This is NOT an official Asuswrt-Merlin release.
+          It is an unofficial build based on 386.14_2, with
+          security updates and selected feature backports.
+  - UPDATED: OpenVPN to 2.7.10.
+  - FIXED: dnsmasq heap overflows, DNSSEC bypass,
+           information disclosure and a TCP race.
+  - FIXED: OpenSSL 1.1.1 CVE-2026-107493 and
+           CVE-2026-84786.
+  - UPDATED: wget security backports (CVE-2026-58469,
+             CVE-2026-58470, CVE-2026-58471,
+             CVE-2026-58472, CVE-2021-31879,
+             CVE-2026-15146).
+  - UPDATED: expat to 2.11.0.
+  - UPDATED: zlib to 1.4.
+  - UPDATED: libxml2 to 2.13.9.
+  - FIXED: OpenSSL 1.1.1 CVE-2026-107496.
+  - FIXED: resource leaks and double-freed handles in
+           httpd, rc, shared, libdisk and json-c.
+  - CHANGED: added debug logging toggles to the Tweaks
+             page (DDNS, Stubby, DHCPv6 and ACSD).
+  - FIXED: Namecheap DDNS sends the explicit IP and
+           resolves the full hostname; "Transfer ASUS
+           DDNS name" is ticked by default when saving
+           settings.
+  - CHANGED: documentation updated for the new GitHub
+             location.
+  - CHANGED: unified httpd no_cache handling and
+             dropped IE-specific cache variants.
+  - CHANGED: replaced image toggle switches with CSS
+             toggle switches on the remaining WebUI
+             pages.
+  - FIXED: enlarged buffers in ej_connlist_array() for
+           the client list.
+  - CHANGED: Wireless pages: Hide SSID row added,
+             misleading Xbox checkbox removed, Site Survey
+             sorting and layout fixed, and MAC Filter
+             Apply no longer reloads the page.
+  - CHANGED: System Log: Wireless Log header reordered
+             and Flags in yellow, details popup restyled,
+             MAC links in white, and Port Forwarding shows
+             client names.
+  - CHANGED: Network Tools: Wake on LAN client icons
+             reworked and its pull-arrow icon changed to
+             SVG.
+  - CHANGED: USB Application: Samba computer name no
+             longer allows underscores, with a new device
+             name hint; AiDisk page layout fixed.
+  - CHANGED: Traffic Analyzer Statistic page synced
+             with upstream GPL merges; no visible change.
+  - CHANGED: Traffic Monitor realtime, last24, daily
+             and monthly pages rebuilt with Chart.js;
+             rates now in Kbps, last24 gains zoom and pan,
+             and daily/monthly use bar charts.
+  - CHANGED: Adaptive QoS: Bandwidth Monitor drop rules
+             capped at 32, client icons reworked, and
+             pulldown arrows changed to SVG.
+  - CHANGED: Game page now uses the RT blue theme, game
+             list shows icons, nicknames, MAC and IP, and
+             device icons display again; Open NAT gains an
+             NVIDIA GameStream entry.
+  - CHANGED: AiProtection: Alert Preference now shows a
+             QR code popup to download the app, alert text
+             uses translations, and empty charts no longer
+             error.
+  - CHANGED: Parental Control: page text is now
+             selectable and the Apply button area gains a
+             dark band.
+  - CHANGED: AiMesh: multi-band SSID/password sync
+             reworked, per-band RSSI display, connection
+             priority now asks for confirmation, and DHCP
+             text reads 'Automatic IP (DHCP)'.
+  - CHANGED: Firewall: DoS section bold title removed
+             and the IPv6 description reworded.
+  - CHANGED: Guest Network QR codes now use the ASUS
+             plugin, open networks use 'T:nopass', hidden
+             networks include 'H:true', and WEP guests
+             show no QR code.
+  - CHANGED: WAN: five new DDNS providers (Dynv6, DEDYN,
+             Cloudflare, Pubyun, Dynu), a Deregister flow
+             with local cleanup, a Renew button, and DHCP
+             label 'Automatic IP (DHCP)'.
+  - CHANGED: Dual WAN: conflict checks now name the
+             function and ask to disable it, ping targets
+             come from DNS servers, and the Respond IP row
+             is gone.
+  - CHANGED: IPv6: the 'IPv6 service' dropdown is
+             greyed out when the WAN type already decides
+             it (v6plus, ocnvc, dslite).
+  - CHANGED: Administration: firmware download links
+             point to the custom GitHub releases page, the
+             Firmware Upgrade button moved, HDD sleep mode
+             display fixed, and the firmware check no
+             longer does an offline pre-check.
+  - CHANGED: LAN: changing the LAN IP now warns that
+             manual IPs and port forwarding rules may
+             break when the subnet changes.
+  - CHANGED: System Information now shows 'Used' and
+             'Available' memory rows, and the page title
+             is shortened.
+  - CHANGED: Other Settings: the 'Regularly flush
+             caches' row is removed (pagecache is now
+             always flushed) and the page is retitled
+             'Administration - Tweaks'.
+  - CHANGED: DNS Director: Custom DNS 1-3 rows now lay
+             out the IPv4 and IPv6 inputs side by side.
+  - CHANGED: DHCP: Lease time now shows '(seconds)',
+             changing DNS Server 2 restarts the whole
+             network, and CSV export works in iOS Safari.
+  - CHANGED: added tls-crypt-v2 support for OpenVPN
+             servers and clients, and removed the static
+             key/secret auth method.
+  - CHANGED: VPN pages: the client Service state toggle
+             is replaced by an Enable radio, VPN Director
+             gains icon and Edit buttons, Tor uses a radio
+             slider, and the status page shows a loading
+             spinner.
+
+
 386.14_9 (17-Nov-2026) - UNOFFICIAL custom build
   - NOTE: This is NOT an official Asuswrt-Merlin release.
           It is an unofficial build based on 386.14_2, with
@@ -13,6 +132,12 @@ Asuswrt-Merlin Changelog
   - UPDATED: tor to 0.4.9.17.
   - UPDATED: wsdd2 to the 2023-12-21 snapshot.
   - UPDATED: Chart.js to 3.9.1.
+  - FIXED: tor build failures with pre-C11 compilers
+           (duplicate typedefs and CTASSERT).
+  - FIXED: libcap-ng build flags and restored the
+           libdrop_ambient check.
+  - CHANGED: curl httpsig documentation files
+             restored.
 
 
 386.14_8 (11-Nov-2026) - UNOFFICIAL custom build
