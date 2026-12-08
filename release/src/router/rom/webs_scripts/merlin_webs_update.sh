@@ -19,10 +19,10 @@ current_firm=$(nvram get buildno | cut -d. -f1)
 current_buildno=$(nvram get buildno | cut -d. -f2)
 current_extendno=$(nvram get extendno)
 
-# Overload extendno: alpha is 11-19, beta is 51-59, release is 100-109.
+# Overload extendno: alpha is 11-19, beta is 51-59, release is 100-199.
 current_extendno=$(echo $current_extendno | sed s/-g.*//;)
 current_extendno=$(echo $current_extendno | sed s/_.*//;)
-current_extendno=$(echo $current_extendno | sed "s/^[0-9]$/10&/;")
+current_extendno=$(echo $current_extendno | sed "s/^[0-9]$/10&/;s/^[0-9][0-9]$/1&/;")
 current_extendno=$(echo $current_extendno | sed s/^alpha/1/;)
 current_extendno=$(echo $current_extendno | sed s/^beta/5/;)
 
@@ -50,7 +50,7 @@ else
 	extendno=$(grep $model /tmp/wlan_update.txt | sed s/.*#EXT//;)
 	extendno=$(echo $extendno | sed s/#.*//;)
 	lextendno=$(echo $extendno | sed s/-g.*//;)
- 	lextendno=$(echo $lextendno | sed "s/^[0-9]$/10&/;")
+ 	lextendno=$(echo $lextendno | sed "s/^[0-9]$/10&/;s/^[0-9][0-9]$/1&/;")
 	nvram set webs_state_info=3004_${firmver}_${buildno}_${extendno}
 	nvram set webs_state_info_am=${firmver}_${buildno}_${extendno}
 
