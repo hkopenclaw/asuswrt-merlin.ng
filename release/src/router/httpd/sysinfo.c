@@ -297,6 +297,12 @@ int ej_show_sysinfo(int eid, webs_t wp, int argc, char_t ** argv)
 			write_kb_or_qq(result, mem[MI_Cached]);
 		} else if(strcmp(type,"memory.available") == 0) {
 			read_meminfo(&mem);
+			/* MemAvailable was added to /proc/meminfo in Linux 3.14.
+			 * Kernels older than that (e.g. 2.6.36) do not report it,
+			 * so fall back to the htop-style free estimate, the same
+			 * value memory.simple.free uses. */
+			if (mem[MI_MemAvailable] < 0)
+				mem[MI_MemAvailable] = meminfo_compute_simple_free(&mem);
 			write_kb_or_qq(result, mem[MI_MemAvailable]);
 		} else if(strcmp(type,"memory.simple.free") == 0) {
 			read_meminfo(&mem);
