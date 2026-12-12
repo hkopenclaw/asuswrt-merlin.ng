@@ -971,7 +971,7 @@ function loginAcc(){
 <input type="hidden" name="action_wait" value="">
 </form>
 
-<table id="content_table" align="center" cellspacing="0" style="margin:auto;">
+<table id="content_table" align="center" cellpadding="0" cellspacing="0" style="margin:auto;">
   <tr>
 	<td width="17">&nbsp;</td>
 	
@@ -1063,7 +1063,7 @@ function loginAcc(){
 <!--=====End of Main Content=====-->
 		</td>
 
-		<td width="20" align="center" valign="top"></td>
+		<td width="12" align="center" valign="top"></td>
 	</tr>
 </table>
 </div>

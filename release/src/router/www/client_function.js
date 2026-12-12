@@ -3019,7 +3019,7 @@ function control_dropdown_client_block(_containerID, _pullArrowID, _evt) {
 			var pullArrow_state = document.getElementById(_pullArrowID).src;
 			if(container_state == "block") {
 				document.getElementById(_containerID).style.display = "none";
-				document.getElementById(_pullArrowID).src = "/images/arrow-down.gif";
+				document.getElementById(_pullArrowID).src = "/images/unfold_more.svg";
 			}
 		}
 	}

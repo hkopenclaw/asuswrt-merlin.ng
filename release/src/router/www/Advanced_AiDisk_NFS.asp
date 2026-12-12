@@ -79,7 +79,8 @@ var nfsd_exportlist_array = '<% nvram_get("nfsd_exportlist"); %>';
 
 function initial(){
 	show_menu();
-
+	$("#FormTitle").addClass("FormTitle content_bg");
+	$("#FormTitle").css("display", "");
 	shownfsd_exportlist();
 
 	document.aidiskForm.protocol.value = PROTOCOL;
@@ -636,30 +637,24 @@ function check_dir_path(){
 	<td valign="top">
 		<div id="tabMenu" class="submenuBlock"></div>
 <!--=====Beginning of Main Content=====-->
-		<table width="98%" border="0" align="left" cellpadding="0" cellspacing="0">
-	        <tr>
-                <td align="left" valign="top" >
-
-					<table width="760px" border="0" cellpadding="5" cellspacing="0" class="FormTitle" id="FormTitle">
-						<tr>
-							<td bgcolor="#4D595D" valign="top"  >
-								<div>&nbsp;</div>
-								<div style="width:730px">
-									<table width="730px">
-										<tr>
-											<td align="left">
-												<span class="formfonttitle">NFS Exports</span>
-											</td>
-											<td align="right">
-												<img onclick="go_setting('/APP_Installation.asp')" align="right" style="cursor:pointer;position:absolute;margin-left:-20px;margin-top:-30px;" title="Back to USB Extension" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
-											</td>
-										</tr>
-									</table>
-								</div>
-								<div style="margin:10px 0 10px 5px;" class="splitLine"></div>
-								<div class="formfontdesc">Export directories from plugged USB disks over NFS.</div>
-
-								<table class="FormTable" width="100%" cellspacing="1">
+		<div id="FormTitle" align="left" border="0" cellpadding="0" cellspacing="0" style="width: 760px; display: none;">
+			<table border="0" cellpadding="5" cellspacing="0" style="width: 100%;">
+				<tbody>
+				<tr>
+					<td bgcolor="#4D595D" valign="top">
+						<div style="width: 99%; margin-top: 30px; margin-bottom: 5px;">
+							<span class="formfonttitle">NFS Exports</span>
+							<span id="returnBtn" class="returnBtn">
+								<img onclick="go_setting('/APP_Installation.asp')" align="right" title="Back to USB Extension" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
+							</span>
+						</div>
+						<div id="splitLine" class="splitLine" style="margin:10px 0 10px 5px;"></div>
+						<div class="formfontdesc" style="margin-top: 10px;">Export directories from plugged USB disks over NFS.</div>
+					</td>
+				</tr>
+				<tr>
+					<td bgcolor="#4D595D" valign="top">
+						<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">
 									<tr>
 									<th id="nfsd_enable_label">Enable NFSD</th>
 										<td>
@@ -687,7 +682,7 @@ function check_dir_path(){
 
 								</table>
 
-								<div><br><b>Access list:</b> Separate hosts with a space.  You can use the <b>192.168.1.0/24</b> form for a whole subnet.  <b>*</b> = any host.
+								<div style="margin-left: 5px; margin-right: 5px;"><br><b>Access list:</b> Separate hosts with a space. You can use the <b>192.168.1.0/24</b> form for a whole subnet. <b>*</b> = any host.
 									<br><b>Options:</b> Comma-separated list of options to apply to every hosts within that export.
 								</div>
 
@@ -733,11 +728,11 @@ function check_dir_path(){
 										<div class="apply_gen">
 											<input type="button" name="button" class="button_gen" onclick="apply();" value="<#CTL_apply#>"/>
 										</div>
-									</tr>
-								</table>
-							</td>
-						</tr>
-					</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
 				</td>
 			</tr>
 		</table>

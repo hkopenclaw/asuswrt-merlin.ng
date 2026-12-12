@@ -145,7 +145,7 @@ function initial(){
 	}
 	else{
 		$("#content_table").addClass("content");
-		$("#FormTitle").addClass("upnp_table content_bg");
+		$("#FormTitle").addClass("FormTitle content_bg");
 		$("#returnBtn").addClass("returnBtn");
 		$("#apply_btn").addClass("apply_gen");
 		show_menu();
@@ -819,28 +819,27 @@ function set_dms_dir(obj){
 	
   <td valign="top">
 		<div id="tabMenu" class="submenuBlock"></div>
-		<br>
 
 <!--=====Beginning of Main Content=====-->
-<div id="FormTitle" align="left" border="0" cellpadding="0" cellspacing="0" style="display: none;">
-<table width="98%" border="0" align="left" cellpadding="0" cellspacing="0">
+<div id="FormTitle" align="left" border="0" cellpadding="0" cellspacing="0" style="width: 760px; display: none;">
+<table border="0" cellpadding="5" cellspacing="0" style="width: 100%;">
   <tr>
   	<td>
-		<div style="width: 99%; margin-top: 20px; margin-bottom: 8px;">
-			<span class="formfonttitle" style="margin-left: 8px;"><#UPnPMediaServer#></span>
-			<span id="returnBtn">
+		<div style="width: 99%; margin-top: 30px; margin-bottom: 5px;">
+			<span class="formfonttitle"><#UPnPMediaServer#></span>
+			<span id="returnBtn" class="returnBtn">
 				<img id="returnBtn" onclick="go_setting('/APP_Installation.asp')" align="right" title="<#Menu_usb_application#>" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
 			</span>
 		</div>
-		<div id="splitLine" class="splitLine"></div>
-		<div id="upnp_desc_id" class="formfontdesc" style="margin-top: 10px; margin-left: 8px;"><#upnp_Desc#></div>
+		<div id="splitLine" class="splitLine" style="margin:10px 0 10px 5px;"></div>
+		<div id="upnp_desc_id" class="formfontdesc" style="margin-top: 10px;"><#upnp_Desc#></div>
 	</td>
   </tr>
 
   <tr>
    	<td>
    		<div id="iTunes_div">
-   		<table id="iTunes" width="98%" border="1" align="center" cellpadding="4" cellspacing="1" bordercolor="#6b8fa3" class="FormTable">
+   		<table id="iTunes" width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">
  				<thead>
 					<tr><td colspan="2">iTunes Server</td></tr>
 				</thead>  
@@ -872,7 +871,7 @@ function set_dms_dir(obj){
       	</table> 
       </div>	
       <div style="margin-top:10px;">
-   		<table id="dlna" width="98%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">
+   		<table id="dlna" width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">
    			<thead>
 					<tr><td colspan="2"><#UPnPMediaServer#></td></tr>
 				</thead>
@@ -941,7 +940,7 @@ function set_dms_dir(obj){
       	</div>
       	
       	<div id="dlna_path_div">
-      	<table width="98%" border="1" align="center" cellpadding="4" cellspacing="0" class="FormTable_table" style="margin-top:8px;">
+      	<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" class="FormTable_table" style="margin-top:8px;">
 			  	<thead>
 			  		<tr>
 						<td colspan="3" id="GWStatic"><#DLNA_path_manual#>&nbsp;(<#List_limit#>&nbsp;10)</td>
@@ -985,7 +984,7 @@ function set_dms_dir(obj){
 <!--=====End of Main Content=====-->
 		</td>
 
-		<td width="20" align="center" valign="top"></td>
+		<td width="17" align="center" valign="top"></td>
 	</tr>
 </table>
 </form>

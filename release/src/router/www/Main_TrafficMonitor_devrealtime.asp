@@ -504,7 +504,7 @@ function switchPage(page){
 
 <table class="content" align="center" cellpadding="0" cellspacing="0">
 <tr>
-	<td width="23">&nbsp;</td>
+	<td width="17">&nbsp;</td>
 
 <!--=====Beginning of Main Menu=====-->
 	<td valign="top" width="202">
@@ -628,7 +628,6 @@ function switchPage(page){
 		</table>
 		</div>
 	</td>
-	<td width="10" align="center" valign="top">&nbsp;</td>
 </tr>
 </table>
 

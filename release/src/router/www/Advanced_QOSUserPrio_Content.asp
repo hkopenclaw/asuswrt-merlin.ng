@@ -235,19 +235,13 @@ function switchPage(page){
 <table width="98%" border="0" align="left" cellpadding="0" cellspacing="0">
 	<tr>
 		<td>
-			<table width="760px" border="0" cellpadding="4" cellspacing="0" class="FormTitle" id="FormTitle">
+			<table width="760px" border="0" cellpadding="5" cellspacing="0" class="FormTitle" id="FormTitle">
 				<tr>
 		  			<td bgcolor="#4D595D" valign="top">
-						<table>
-						<tr>
-						<td>
-						<table width="100%" >
-						<tr >
-						<td  class="formfonttitle" align="left">								
-										<div id="content_title" style="margin-top:5px;"></div>
-									</td>
-						<td align="right" >	
-						<div style="margin-top:5px;">
+						<div>&nbsp;</div>
+						<div style="display:flex; justify-content:space-between; align-items:center;">
+						<div id="content_title" class="formfonttitle"></div>
+						<div>
 							<select onchange="switchPage(this.options[this.selectedIndex].value)" class="input_option">
 								<!--option><#switchpage#></option-->
 								<option value="1"><#Adaptive_QoS_Conf#></option>
@@ -255,17 +249,9 @@ function switchPage(page){
 								<option value="3" selected><#qos_user_prio#></option>
 							</select>	    
 						</div>
-						
-						</td>
-						</tr>
-						</table>
-						</td>
-						</tr>
-						
-						
-		  			<tr>
-          				<td height="5"><div class="splitLine"></div></td>
-        			</tr>
+						</div>
+						<div style="margin:0px 0 10px 5px;" class="splitLine"></div>
+						<table>
 					<tr>
 						<td style="font-style: italic;font-size: 14px;">
 		  				<div class="formfontdesc"><#UserQoS_desc#></div>

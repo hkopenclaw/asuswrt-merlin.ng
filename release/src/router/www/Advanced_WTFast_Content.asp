@@ -394,7 +394,7 @@ function pullLANList(obj){
 	var element = document.getElementById('ClientList_Block_PC');
 	var isMenuopen = element.offsetWidth > 0 || element.offsetHeight > 0;
 	if(isMenuopen == 0){
-		obj.src = "images/arrow-top.gif"
+		obj.src = "images/unfold_less.svg"
 		element.style.display = 'block';
 		document.form.clientmac_x_0.focus();
 	}
@@ -745,7 +745,7 @@ function change_server(target){
 }
 
 function hideClients_Block(){
-	document.getElementById("pull_arrow").src = "/images/arrow-down.gif";
+	document.getElementById("pull_arrow").src = "/images/unfold_more.svg";
 	document.getElementById("ClientList_Block_PC").style.display="none";
 }
 
@@ -1177,7 +1177,7 @@ function clean_macerr(){
 
 								<td>
 									<input type="text" class="wtfast_input_option" maxlength="17" name="clientmac_x_0" style="width:180px; border-right:0px;" onKeyPress="return validator.isHWAddr(this,event);" onKeyUp="check_value(this);" onKeyDown="clean_macerr();" onClick="hideClients_Block();" autocorrect="off" autocapitalize="off" placeholder="ex: <% nvram_get("lan_hwaddr"); %>">
-										<img id="pull_arrow" src="images/arrow-down.gif" style="position:absolute;*margin-left:-3px;*margin-top:1px;" onclick="pullLANList(this);" title="<#select_MAC#>">
+										<img id="pull_arrow" src="images/unfold_more.svg" style="position:absolute;*margin-left:-3px;*margin-top:1px;" onclick="pullLANList(this);" title="<#select_MAC#>">
 										<div id="ClientList_Block_PC" class="ClientList_Block_PC"></div> 
 								</td>
 								<td>

@@ -1893,33 +1893,16 @@ function set_overhead(entry) {
 			<input type="hidden" name="bwdpi_app_rulelist" value="<% nvram_get("bwdpi_app_rulelist"); %>" disabled>
 			<input type="hidden" name="qos_bw_rulelist" value="" disabled>
 
-			<table width="95%" border="0" align="left" cellpadding="0" cellspacing="0" class="FormTitle" id="FormTitle" style="height:820px;">
+			<table width="95%" border="0" align="left" cellpadding="5" cellspacing="0" class="FormTitle" id="FormTitle" style="height:820px;">
 				<tr>
 					<td bgcolor="#4D595D" valign="top">
+						<div>&nbsp;</div>
+						<div id="content_title" class="formfonttitle"></div>
+						<select id="settingSelection" onchange="switchPage(this.options[this.selectedIndex].value)" class="input_option">
+							<option value="1"><#Adaptive_QoS_Conf#></option>
+						</select>
+						<div style="margin:10px 0 10px 5px;" class="splitLine"></div>
 						<table width="760px" border="0" cellpadding="4" cellspacing="0">
-							<tr>
-								<td bgcolor="#4D595D" valign="top">
-									<table width="100%">
-										<tr style="height:30px;">
-											<td  class="formfonttitle" align="left">
-												<div id="content_title"></div>
-											</td>
-											<td align="right" >
-												<div>
-													<select id="settingSelection" onchange="switchPage(this.options[this.selectedIndex].value)" class="input_option">
-														<option value="1"><#Adaptive_QoS_Conf#></option>
-													</select>
-												</div>
-											</td>
-										</tr>
-									</table>
-								</td>
-							</tr>
-							<tr>
-								<td height="5" bgcolor="#4D595D" valign="top">
-									<div class="splitLine"></div>
-								</td>
-							</tr>
 							<tr>
 								<td height="30" align="left" valign="top" bgcolor="#4D595D">
 									<div>
@@ -2018,7 +2001,7 @@ function set_overhead(entry) {
 															 }
 														);
 													</script>
-												<div id="qos_enable_hint" style="color:var(--wrt-badge-warning-color,#FFCC00);margin:5px 0px 0px 100px;display:none"><#QzQoS_note#></div>
+												<span id="qos_enable_hint" style="color:var(--wrt-badge-warning-color,#FFCC00);margin:5px 0px 0px 10px;display:none"><#QzQoS_note#></span>
 											</td>
 										</tr>
 										<tr id="qos_type_tr" style="display:none">

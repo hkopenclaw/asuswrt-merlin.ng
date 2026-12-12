@@ -359,7 +359,7 @@ function check_bonding_policy(obj){
 <input type="hidden" name="preferred_lang" id="preferred_lang" value="<% nvram_get("preferred_lang"); %>">
 <input type="hidden" name="firmver" value="<% nvram_get("firmver"); %>">
 <input type="hidden" name="iptv_port_settings" value="<% nvram_get("iptv_port_settings"); %>" disabled>
-<table id="content_table" align="center" cellspacing="0" style="margin:auto;">
+<table id="content_table" align="center" cellpadding="0" cellspacing="0" style="margin:auto;">
 	<tr>
 		<td width="17">&nbsp;</td>
 		

@@ -304,7 +304,7 @@ function getASUSDDNS_enable(){
 <table id="FormTitle" width="100%" height="100%" border="0" bgcolor="#4d595d" cellpadding="0"  cellspacing="0" style="-webkit-border-radius:3px;-moz-border-radius:3px;border-radius:3px;">
   <tr>
 		<td align="left" valign="top">
-			<iframe id="sub_frame" src="" width="760px" height="710px" frameborder="0" scrolling="no" style="position:relative;-webkit-border-radius:3px;-moz-border-radius:3px;border-radius:3px;"></iframe>
+			<iframe id="sub_frame" src="" width="755px" height="710px" frameborder="0" scrolling="no" style="position:relative;-webkit-border-radius:3px;-moz-border-radius:3px;border-radius:3px;"></iframe>
 		</td>
 		<td id="help_td" style="width:15px;" align="center" valign="top">
 			<div id="helpicon"></div>

@@ -314,7 +314,7 @@ function pullLANIPList(obj){
 	var element = document.getElementById('ClientList_Block');
 	var isMenuopen = element.offsetWidth > 0 || element.offsetHeight > 0;
 	if(isMenuopen == 0) {
-		obj.src = "/images/arrow-top.gif"
+		obj.src = "/images/unfold_less.svg"
 		element.style.display = 'block';
 		document.getElementById("vts_ipaddr_x").focus();
 	}
@@ -323,7 +323,7 @@ function pullLANIPList(obj){
 }
 
 function hideClients_Block(){
-	document.getElementById("pull_arrow").src = "/images/arrow-down.gif";
+	document.getElementById("pull_arrow").src = "/images/unfold_more.svg";
 	document.getElementById('ClientList_Block').style.display = 'none';
 	validator.validIPForm(document.getElementById("vts_ipaddr_x"), 0);
 }
@@ -969,7 +969,7 @@ function cancelProfile() {
 			<th><a class="hintstyle" href="javascript:void(0);" onClick="openHint(7,25);"><#IPConnection_VSList_Internal_IP#></a></th>
 			<td>
 				<input type="text" maxlength="15" class="input_25_table" id="vts_ipaddr_x" align="left" onkeypress="return validator.isIPAddr(this, event);" style="float:left;" onClick="hideClients_Block();" autocomplete="off" autocorrect="off" autocapitalize="off">
-				<img id="pull_arrow" class="pull_arrow" height="16px;" src="images/arrow-down.gif" align="right" onclick="pullLANIPList(this);" title="<#select_IP#>">
+				<img id="pull_arrow" class="pull_arrow" height="16px;" src="/images/unfold_more.svg" align="right" onclick="pullLANIPList(this);" title="<#select_IP#>">
 				<div id="ClientList_Block" class="clientlist_dropdown" style="margin-left:2px;margin-top:27px;width:238px;"></div>
 			</td>
 		</tr>

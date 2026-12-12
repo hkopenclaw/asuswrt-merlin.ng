@@ -13,6 +13,8 @@
 <link rel="stylesheet" type="text/css" href="form_style.css">
 <style type="text/css"> 
 	div.wrapper { margin: 0 auto; width: 730px;}
+	#TopBanner{font-family:Arial, Helvetica, sans-serif;}
+	.modelName_top{font-family:Arial, Helvetica, sans-serif;}
 	td.sidenav { width:200px;}
 	body {font-family: Verdana, Tohoma, Arial, Helvetica, MS UI Gothic, MS P Gothic, Microsoft Yahei UI, sans-serif;padding:0;margin:0;}
 	.wrapperDesc { margin: 0 auto; width: 570px;}
@@ -73,6 +75,8 @@ var faq_href3 = "https://nw-dlcdnet.asus.com/support/forward.html?model=&type=Fa
 
 function initial(){
 	show_menu();
+	$("#FormTitle").addClass("FormTitle content_bg");
+	$("#FormTitle").css("display", "");
 	document.getElementById("faq1").href=faq_href1;
 	document.getElementById("faq2").href=faq_href2;
 	document.getElementById("faq3").href=faq_href3;
@@ -112,7 +116,7 @@ function showMethod(flag1, flag2){
 <input type="hidden" name="usb_printer" value="<% nvram_get("usb_printer"); %>">
 </form>
 
-<table class="content" align="center" cellspacing="0" style="margin:auto;">
+<table class="content" align="center" cellpadding="0" cellspacing="0" style="margin:auto;">
   <tr>
 	<td width="17">&nbsp;</td>
 	
@@ -124,24 +128,24 @@ function showMethod(flag1, flag2){
 	
   <td valign="top">
 		<div id="tabMenu" class="submenuBlock"></div>
-		<br>
 
 <!--=====Beginning of Main Content=====-->
-<div class="printerServer_table content_bg" id="FormTitle">
-<table>
+<div id="FormTitle" align="left" border="0" cellpadding="0" cellspacing="0" style="width: 760px; display: none;">
+<table border="0" cellpadding="5" cellspacing="0" style="width: 100%;">
   <tr>
-  	<td class="formfonttitle"><#Network_Printer_Server#>
-			<img onclick="go_setting('/APP_Installation.asp')" align="right" style="cursor:pointer;margin-right:10px;margin-top:-10px" title="<#Menu_usb_application#>" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
-		</td>
-  </tr> 
-  <tr>
-  	<td><div class="splitLine"></div></td>
+  	<td>
+  		<div style="width: 99%; margin-top: 30px; margin-bottom: 5px;">
+  			<span class="formfonttitle"><#Network_Printer_Server#></span>
+  			<span id="returnBtn" class="returnBtn">
+  				<img onclick="go_setting('/APP_Installation.asp')" align="right" title="<#Menu_usb_application#>" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
+  			</span>
+  		</div>
+  		<div class="splitLine" style="margin:10px 0 10px 5px;"></div>
+  		<div class="formfontdesc" style="margin-top: 10px;"><#Network_Printer_desc#></div>
+  	</td>
   </tr>
   <tr>
-   	<td><div class="formfontdesc"><#Network_Printer_desc#></div></td> 
-  </tr>
-  <tr>
-   	<td>
+  	<td>
 		<div id="mainbody">
 			<div class="wrapper">
 				<div class="shadow-l">

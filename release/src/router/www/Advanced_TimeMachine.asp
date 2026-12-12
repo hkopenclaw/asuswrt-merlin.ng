@@ -253,8 +253,8 @@ function applyRule(){
 	<td valign="top">
 	<div id="tabMenu" class="submenuBlock"></div>
 		<!--===================================Beginning of Main Content===========================================-->
-		<div id="FormTitle" style="display: none;">
-			<table  border="0" cellpadding="5" cellspacing="0">
+		<div id="FormTitle" style="width: 760px; display: none;">
+			<table border="0" cellpadding="5" cellspacing="0" style="width: 100%;">
 				<tbody>
 				<tr>
 					<td>
@@ -264,7 +264,7 @@ function applyRule(){
 							<img onclick="go_setting('/APP_Installation.asp')"  title="Back to USB Extension" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
 						</span>
 					</div>
-					<div id="splitLine" class="splitLine"></div>
+					<div id="splitLine" class="splitLine" style="margin:10px 0 10px 5px;"></div>
 					<div class="formfontdesc" style="line-height:20px;font-style:italic;font-size: 14px; margin-top: 10px;">
 						<table>
 							<tr>

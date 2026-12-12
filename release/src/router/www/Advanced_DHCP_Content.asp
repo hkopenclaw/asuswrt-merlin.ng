@@ -650,7 +650,7 @@ function setClientIP(macaddr, ipaddr){
 }
 
 function hideClients_Block(){
-	document.getElementById("pull_arrow").src = "/images/arrow-down.gif";
+	document.getElementById("pull_arrow").src = "/images/unfold_more.svg";
 	document.getElementById('ClientList_Block_PC').style.display='none';
 }
 
@@ -658,7 +658,7 @@ function pullLANIPList(obj){
 	var element = document.getElementById('ClientList_Block_PC');
 	var isMenuopen = element.offsetWidth > 0 || element.offsetHeight > 0;
 	if(isMenuopen == 0){		
-		obj.src = "/images/arrow-top.gif"
+		obj.src = "/images/unfold_less.svg"
 		element.style.display = 'block';		
 		document.form.dhcp_staticmac_x_0.focus();		
 	}
@@ -950,7 +950,7 @@ function importCSV(){
 <table width="98%" border="0" align="left" cellpadding="0" cellspacing="0">
   <tr>
 	<td align="left" valign="top">
-	  <table width="760" border="0" cellpadding="4" cellspacing="0" class="FormTitle" id="FormTitle">		
+	  <table width="760" border="0" cellpadding="5" cellspacing="0" class="FormTitle" id="FormTitle">		
 		<tbody>
 		<tr>
 		  <td bgcolor="#4D595D" valign="top">
@@ -1102,7 +1102,7 @@ function importCSV(){
 					<!-- client info -->
 					<td width="32%">
 						<input type="text" class="input_20_table" maxlength="17" name="dhcp_staticmac_x_0" style="margin-left:-12px;width:170px;" onKeyPress="return validator.isHWAddr(this,event)" onClick="hideClients_Block();" autocorrect="off" autocapitalize="off" placeholder="ex: <% nvram_get("lan_hwaddr"); %>">
-						<img id="pull_arrow" height="14px;" src="/images/arrow-down.gif" style="position:absolute;*margin-left:-3px;*margin-top:1px;" onclick="pullLANIPList(this);" title="<#select_MAC#>">
+						<img id="pull_arrow" height="14px;" src="/images/unfold_more.svg" style="position:absolute;*margin-left:-3px;*margin-top:1px;" onclick="pullLANIPList(this);" title="<#select_MAC#>">
 						<div id="ClientList_Block_PC" class="clientlist_dropdown" style="margin-left:9px;"></div>
 					</td>
 					<td width="19%">

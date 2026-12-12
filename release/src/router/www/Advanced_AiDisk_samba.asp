@@ -825,19 +825,19 @@ function switchUserType(flag){
 		<tr>
 		  <td>
 			<div style="width: 99%; margin-top: 30px; margin-bottom: 5px;">
-				<span class="formfonttitle"><#menu5_4#> - <#menu5_4_1#><span id="clouddiskstr"> / <#Cloud_Disk#></span></span>
+				<span class="formfonttitle"><#menu5_4_1#><span id="clouddiskstr"> / <#Cloud_Disk#></span></span>
 				<span id="returnBtn" class="returnBtn">
 					<img onclick="go_setting('/APP_Installation.asp')" align="right" title="<#Menu_usb_application#>" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
 				</span>
 			</div>
-			<div id="splitLine" class="splitLine"></div>
+			<div id="splitLine" class="splitLine" style="margin:10px 0 10px 5px;"></div>
 			<div class="formfontdesc" style="margin-top: 10px;"><#Samba_desc#></div>
 			<div id="smbv1_hint" class="formfontdesc"><#ADSL_FW_note#>&nbsp;<#SMBv1_enable_hint#></div>
 		  </td>
 		</tr>
 		<tr>
 		<td>
-			<table width="99%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">
+			<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">
 				<tr>
 				<th id="samba_enable_label"><#enableCIFS#></th>
 					<td>
@@ -869,7 +869,7 @@ function switchUserType(flag){
 									 }
 								);
 							</script>			
-							<span id="loginMethod" style="color:var(--wrt-badge-warning-color,#FFCC00)"></span>
+							<span id="loginMethod" style="color:var(--wrt-badge-warning-color,#FFCC00);margin-left:10px;"></span>
 					</td>
 				</tr>
 				<tr>
@@ -944,7 +944,7 @@ function switchUserType(flag){
 			</div>			
 
 			<!-- The table of share. -->
-			<div id="shareStatus">
+			<div id="shareStatus" style="width:100%;">
 			<!-- The mask of all share table. -->
 			<div id="tableMask"></div>
 			<!-- The mask of accounts. -->
@@ -952,7 +952,7 @@ function switchUserType(flag){
 		  
 			<!-- The action buttons of accounts and folders. -->
 	    	<!-- <table height="35" cellpadding="2" cellspacing="0" class="accountBar"> -->
-	    	<table width="740px"  height="35" cellpadding="2" cellspacing="0" class="accountBar">
+	    	<table width="100%"  height="35" cellpadding="2" cellspacing="0" class="accountBar" style="width:100%;">
 		    <tr>
 			  <!-- The action buttons of accounts. -->
     	      <!-- <td width="300" height="25" valign="bottom">	 -->
@@ -990,7 +990,7 @@ function switchUserType(flag){
 	    
 		<!-- The table of accounts and folders. -->
 	    <!-- <table width="99%" height="400"  border="0" align="center" cellpadding="0" cellspacing="1" bgcolor="#999999">-->
-	      <table width="740px" height="200" align="center"  border="1" cellpadding="4" cellspacing="0" class="AiDiskTable"> 	    
+	      <table width="100%" height="200" align="center"  border="1" cellpadding="4" cellspacing="0" class="AiDiskTable"> 	    
   		  <tr>
 		    <!-- The table of accounts. -->
     	    <!-- <td valign="top" bgcolor="#F8F8F8">-->

@@ -939,7 +939,7 @@ function change_smart_con(v){
 		<table width="98%" border="0" align="left" cellpadding="0" cellspacing="0">
 			<tr>
 				<td valign="top" >			
-					<table width="760px" border="0" cellpadding="5" cellspacing="0" class="FormTitle" id="FormTitle">
+					<table width="760px" border="0" cellpadding="4" cellspacing="0" class="FormTitle" id="FormTitle">
 						<tr bgcolor="#4D595D" valign="top">
 							<td>
 								<div>&nbsp;</div>

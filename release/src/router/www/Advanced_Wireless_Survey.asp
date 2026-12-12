@@ -293,7 +293,7 @@ function rescan(){
       <table width="98%" border="0" align="left" cellpadding="0" cellspacing="0">
         <tr>
           <td valign="top">
-            <table width="760px" border="0" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3"  class="FormTitle" id="FormTitle" height="600px">
+            <table width="760px" border="0" cellpadding="5" cellspacing="0" bordercolor="#6b8fa3"  class="FormTitle" id="FormTitle" height="600px">
                 <tbody>
                 <tr bgcolor="#4D595D">
                 <td valign="top">

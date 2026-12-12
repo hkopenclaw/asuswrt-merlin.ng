@@ -120,15 +120,14 @@ function go_next_page(){
   <table width="740" height="125" border="0">
 	<!-- start Step 0 -->  
 	<tr>
-		<td class="formfonttitle">
-			<span style="margin-left:3px;"><#AiDiskWelcome_title#></span>
-			<img onclick="go_setting_parent('/APP_Installation.asp')" align="right" style="cursor:pointer;margin-right:20px;margin-top:-20px;" title="<#Menu_usb_application#>" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
-  	</td>
-  </tr>
-   
-  <tr>
-  	<td height="20">
-  		<div style="margin:10px 0 10px 5px" class="splitLine"></div>
+		<td>
+			<div style="width: 100%; margin-top: 8px; margin-bottom: 5px;">
+				<span class="formfonttitle"><#AiDiskWelcome_title#></span>
+				<span id="returnBtn" class="returnBtn" style="position:relative; top:-2px; left:-2px;">
+					<img onclick="go_setting_parent('/APP_Installation.asp')" align="right" title="<#Menu_usb_application#>" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
+				</span>
+			</div>
+			<div class="splitLine" style="margin:12px 0 10px 5px;"></div>
   	</td>
   </tr>
 

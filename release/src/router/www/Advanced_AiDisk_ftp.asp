@@ -814,12 +814,12 @@ function secure_check(flag){
 		<tr>
 		  <td>
 			<div style="width: 99%; margin-top: 30px; margin-bottom: 5px;">
-				<span class="formfonttitle"><#menu5_4#> - <#menu5_4_2#></span>
+				<span class="formfonttitle"><#menu5_4_2#></span>
 				<span id="returnBtn" class="returnBtn">
 					<img onclick="go_setting('/APP_Installation.asp')" align="right" title="<#Menu_usb_application#>" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
 				</span>
 			</div>
-			<div id="splitLine" class="splitLine"></div>
+			<div id="splitLine" class="splitLine" style="margin:10px 0 10px 5px;"></div>
 			<div class="formfontdesc" style="margin-top: 10px;"><#FTP_desc#></div>
 		  </td>
 		</tr>
@@ -881,7 +881,7 @@ function secure_check(flag){
 								}
 							);
 						</script>
-						<span id="loginMethod" style="color:var(--wrt-badge-warning-color,#FFCC00)"></span>
+						<span id="loginMethod" style="color:var(--wrt-badge-warning-color,#FFCC00);margin-left:10px;"></span>
 					</td>
 				</tr>
 				<tr id="radio_ftp_tls_enable_tr">
@@ -922,14 +922,14 @@ function secure_check(flag){
 			</div>
 
 			<!-- The table of share. -->
-			<div id="shareStatus">
+			<div id="shareStatus" style="width:100%;">
 			<!-- The mask of all share table. -->
 			<div id="tableMask"></div>
 			<!-- The mask of accounts. -->
 			<div id="accountMask"></div>
 		  
 		<!--99 The action buttons of accounts and folders.  start  The action buttons of accounts and folders.-->
-		<table width="740px"  height="35" cellpadding="2" cellspacing="0" class="accountBar">
+		<table width="100%"  height="35" cellpadding="2" cellspacing="0" class="accountBar" style="width:100%;">
 			<tr>
 				<!-- The action buttons of accounts. -->
 				<td width="25%" style="border: 1px solid var(--border-default, #222);">
@@ -966,7 +966,7 @@ function secure_check(flag){
 	<!-- The table of share. END-------------------------------------------------------------------------------->
 	
 		 <!--The table of accounts and folders.       start    The table of accounts and folders. -->
-	      <table width="740px" height="200" align="center"  border="1" cellpadding="4" cellspacing="0" class="AiDiskTable"> 
+	      <table width="100%" height="200" align="center"  border="1" cellpadding="4" cellspacing="0" class="AiDiskTable"> 
   		 	<tr>
 		    		<!-- The left side table of accounts. -->
     	    			<th align="left" valign="top">

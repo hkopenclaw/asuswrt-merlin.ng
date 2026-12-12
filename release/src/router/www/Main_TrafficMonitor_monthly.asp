@@ -114,6 +114,19 @@ function update_traffic(){
 	});
 }
 
+/* rstats 2^64 wrap artifact (BCMARM eth0 counter reset): history values
+are kilobytes (rstats.c divides counters by K=1024 when writing the
+history JS), so 2^63 bytes = 2^53 KB and 2^64 bytes = 2^54 KB. A monthly
+value above 2^53 KB is impossible on a Gigabit line (one month max
+~334 TB), so display 2^54 KB - value as an approximation instead.
+Display only, the stored history is not modified. */
+var WRAP_THRESHOLD_KB = 9007199254740992;
+var WRAP_MODULUS_KB = 18014398509481984;
+function unwrap_rstats_value(value){
+if (value > WRAP_THRESHOLD_KB)
+return WRAP_MODULUS_KB - value;
+return value;
+}
 function display_data(){
 	var htmldata;
 	var rows = 0;
@@ -136,6 +149,8 @@ function display_data(){
 
 	for (i = 0; i < monthly_history.length-1; ++i) {
 		var entry = monthly_history[i];
+		var rx = unwrap_rstats_value(entry[1]);
+		var tx = unwrap_rstats_value(entry[2]);
 		ymd = getYMD(entry[0]);
 		year = (((entry[0] >> 16) & 0xFF) + 1900);
 		month = ((entry[0] >>> 8) & 0xFF);
@@ -143,12 +158,12 @@ function display_data(){
 		++rows;
 
 		htmldata += '<tr><td>' + ymdText(ymd[0], ymd[1]) + '</td>' +
-		            '<td class="dl">' + rescale_value(entry[1], scale) + '</td>' +
-		            '<td class="ul">' + rescale_value(entry[2], scale) + '</td>' +
-		            '<td class="total">' + rescale_value(entry[1] + entry[2], scale) + '</td></tr>';
+		            '<td class="dl">' + rescale_value(rx, scale) + '</td>' +
+		            '<td class="ul">' + rescale_value(tx, scale) + '</td>' +
+		            '<td class="total">' + rescale_value(rx + tx, scale) + '</td></tr>';
 
-		barDataDl.unshift(entry[1] / scaleFactors[scale]);
-		barDataUl.unshift(entry[2] / scaleFactors[scale]);
+		barDataDl.unshift(rx / scaleFactors[scale]);
+		barDataUl.unshift(tx / scaleFactors[scale]);
 		barLabels.unshift(months[month] + ' ' + year);
 	}
 
@@ -337,7 +352,6 @@ function drawChart(){
 		</div>
 	</td>
 
-	<td width="10" align="center" valign="top">&nbsp;</td>
 </tr>
 </table>
 <div id="footer"></div>

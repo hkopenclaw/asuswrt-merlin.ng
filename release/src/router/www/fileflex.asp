@@ -107,20 +107,13 @@ function showThirdPartyPolicy(party){
 							<tbody>
 								<tr>
 									<td bgcolor="#4D595D" valign="top">
-										<div>&nbsp;</div>
-										<div>
-											<table width="100%">
-												<tr>
-													<td align="left">
-														<span class="formfonttitle"><#FileFlex_Connector#></span>
-													</td>
-													<td align="right">
-														<img onclick="go_setting('/APP_Installation.asp')" align="right" style="cursor:pointer;position:absolute;margin-left:-40px;margin-top:-30px;" title="Back to USB Extension" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
-													</td>
-												</tr>
-											</table>
+										<div style="width: 99%; margin-top: 30px; margin-bottom: 5px;">
+											<span class="formfonttitle"><#FileFlex_Connector#></span>
+											<span id="returnBtn" class="returnBtn">
+												<img onclick="go_setting('/APP_Installation.asp')" align="right" title="Back to USB Extension" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'">
+											</span>
 										</div>
-										<div style="margin:5px;" class="splitLine"></div>
+										<div style="margin:10px 0 10px 5px;" class="splitLine"></div>
 										<div>
 											<table>
 												<tr>

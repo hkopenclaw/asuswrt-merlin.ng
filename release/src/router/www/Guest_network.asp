@@ -1408,7 +1408,7 @@ function pullWLMACList(obj){
 	var element = document.getElementById('WL_MAC_List_Block');
 	var isMenuopen = element.offsetWidth > 0 || element.offsetHeight > 0;	
 	if(isMenuopen == 0){		
-		obj.src = "/images/arrow-top.gif"
+		obj.src = "/images/unfold_less.svg"
 		element.style.display = "block";
 		document.form.wl_maclist_x_0.focus();		
 	}
@@ -1417,7 +1417,7 @@ function pullWLMACList(obj){
 }
 
 function hideClients_Block(){
-	document.getElementById("pull_arrow").src = "/images/arrow-down.gif";
+	document.getElementById("pull_arrow").src = "/images/unfold_more.svg";
 	document.getElementById("WL_MAC_List_Block").style.display="none";
 }
 
@@ -2021,7 +2021,7 @@ function hide_qr_code(unit) {
 									<tr>
 										<td width="80%">
 											<input type="text" maxlength="17" class="input_macaddr_table" name="wl_maclist_x_0" onKeyPress="return validator.isHWAddr(this,event)" onClick="hideClients_Block();" autocorrect="off" autocapitalize="off" placeholder="ex: <% nvram_get("lan_hwaddr"); %>" style="width:255px;">
-											<img id="pull_arrow" height="14px;" src="/images/arrow-down.gif" style="position:absolute;display:none;" onclick="pullWLMACList(this);" title="<#select_wireless_MAC#>">
+											<img id="pull_arrow" height="14px;" src="/images/unfold_more.svg" style="position:absolute;display:none;" onclick="pullWLMACList(this);" title="<#select_wireless_MAC#>">
 											<div id="WL_MAC_List_Block" class="clientlist_dropdown" style="margin-left:107px;"></div>
 										</td>
 										<td width="20%">	

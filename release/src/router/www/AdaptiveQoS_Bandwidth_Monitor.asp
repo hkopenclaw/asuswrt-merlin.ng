@@ -1632,13 +1632,11 @@ function getTrafficUnit(){
 		<td valign="top">
 			<div id="tabMenu" class="submenuBlock"></div>
 			<!--===================================Beginning of Main Content===========================================-->
-			<table width="95%" border="0" align="left" cellpadding="0" cellspacing="0" class="FormTitle" id="FormTitle">
+			<table width="95%" border="0" align="left" cellpadding="5" cellspacing="0" class="FormTitle" id="FormTitle">
 			<tr>
 				<td bgcolor="#4D595D" valign="top">
-					<table width="760px" border="0" cellpadding="4" cellspacing="0">
-						<tr>
-							<td bgcolor="#4D595D" valign="top">
-								<table width="100%">
+					<div>&nbsp;</div>
+					<table width="750px" align="center" cellpadding="0" cellspacing="0" style="margin-top:-3px;">
 									<tr>
 										<td class="formfonttitle" align="left">
 											<div><#menu5_3_2#> - <#Bandwidth_monitor_WANLAN#></div>
@@ -1683,11 +1681,10 @@ function getTrafficUnit(){
 										</td>
 									</tr>
 								</table>
-							</td>
-						</tr>
+					<table width="760px" border="0" cellpadding="4" cellspacing="0">
 						<tr>
 							<td height="5" bgcolor="#4D595D" valign="top">
-								<div style="margin: 2px auto;" class="splitLine"></div>
+								<div style="margin: 3px auto;" class="splitLine"></div>
 							</td>
 						</tr>
 						<tr>
