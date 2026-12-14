@@ -66,6 +66,8 @@ function initial(){
 }
 
 
+var wg_data_started = 0;
+
 function refresh_vpn_data(){
 	$.ajax({
 		url: 'ajax_vpn_status.asp',
@@ -77,7 +79,8 @@ function refresh_vpn_data(){
 			document.getElementById("pageloading").style.display = "none";
 			document.getElementById("refreshButton").style.display = "";
 			display_vpn_data();
-			if (wireguard_support) {
+			if (wireguard_support && !wg_data_started) {
+				wg_data_started = 1;
 				display_wg_data();
 		        }
 		}
@@ -229,6 +232,8 @@ function display_vpn_data(){
 			showhide("ipsecsrv", 0);
 		}
 	}
+
+	setTimeout("refresh_vpn_data()", 2000);
 }
 
 
