@@ -2242,6 +2242,28 @@ static node *nextarg(node **pn)
 	return n;
 }
 
+/* Can evaluating this argument list modify, move or free variables?
+ * Only the trivial cases (regex literals, constants, plain variables)
+ * are recognized as safe. NF is not: reading it splits $0.
+ */
+static int args_may_clobber(node *args)
+{
+	while (args) {
+		node *n = nextarg(&args);
+		uint32_t opcls = n->info & OPCLSMASK;
+
+		if (n->info == TI_REGEXP)
+			continue;
+		if (opcls != OC_CONST && opcls != OC_VAR && opcls != OC_FNARG)
+			return 1;
+		if (n->r.n) /* array reference */
+			return 1;
+		if (opcls == OC_VAR && n->l.v == intvar[NF])
+			return 1;
+	}
+	return 0;
+}
+
 static void hashwalk_init(var *v, xhash *array)
 {
 	hash_item *hi;
@@ -2529,20 +2551,18 @@ static char *awk_printf(node *n, size_t *len)
  * If src or dst is NULL, use $0.
  * If subexp != 0, enable subexpression matching (\1-\9).
  */
-static int awk_sub(node *rn, const char *repl, int nm, var *src, var *dest, int subexp)
+static int awk_sub(regex_t *regex, const char *repl, int nm, var *src, var *dest, int subexp)
 {
 	char *resbuf;
 	const char *sp;
 	int match_no, residx, replen, resbufsize;
 	int regexec_flags;
 	regmatch_t pmatch[10];
-	regex_t sreg, *regex;
 
 	resbuf = NULL;
 	residx = 0;
 	match_no = 0;
 	regexec_flags = 0;
-	regex = as_regex(rn, &sreg);
 	sp = getvar_s(src ? src : intvar[F0]);
 	replen = strlen(repl);
 	while (regexec(regex, sp, 10, pmatch, regexec_flags) == 0) {
@@ -2615,8 +2635,6 @@ static int awk_sub(node *rn, const char *repl, int nm, var *src, var *dest, int 
  ret:
 	//bb_error_msg("end sp:'%s'%p", sp,sp);
 	setvar_p(dest ? dest : intvar[F0], resbuf);
-	if (regex == &sreg)
-		regfree(regex);
 	return match_no;
 }
 
@@ -2679,6 +2697,7 @@ static NOINLINE var *exec_builtin(node *op, var *res)
 	var *av[4];
 	const char *as[4];
 	node *spl;
+	regex_t sreg, *regex;
 	uint32_t isr, info;
 	int nargs;
 	time_t tt;
@@ -2692,12 +2711,36 @@ static NOINLINE var *exec_builtin(node *op, var *res)
 #define TMPVAR(i) (tmpvars + (i))
 	isr = info = op->info;
 	op = op->l.n;
+	n = info & OPNMASK;
+	regex = NULL;
 
 	av[2] = av[3] = NULL;
 	for (i = 0; i < 4 && op; i++) {
 		an[i] = nextarg(&op);
+		if (i == 0 && (n == B_ge || n == B_gs || n == B_su)) {
+			/* Evaluate regex before other args: it can run arbitrary code,
+			 * which could invalidate pointers to their values
+			 * (and to the variable we are going to modify).
+			 */
+			regex = as_regex(an[0], &sreg);
+		}
 		if (isr & 0x09000000) {
 			av[i] = evaluate(an[i], TMPVAR(i));
+			/* If we got a pointer to a live variable (not a temporary),
+			 * evaluation of the remaining args can change or free it.
+			 * Example: function f() { s = "new"; return 1 }
+			 * substr(s, f())
+			 * Use a copy, unless this arg is the one we modify:
+			 * split's array, or [g]sub's target (which is the last arg).
+			 */
+			if (av[i] != TMPVAR(i)
+			 && (an[i]->info & OPCLSMASK) != OC_CONST
+			 && !(n == B_sp && i == 1)
+			 && !((n == B_gs || n == B_su) && i == 2)
+			 && args_may_clobber(op)
+			) {
+				av[i] = copyvar(TMPVAR(i), av[i]);
+			}
 			if (isr & 0x08000000)
 				as[i] = getvar_s(av[i]);
 		}
@@ -2841,18 +2884,20 @@ static NOINLINE var *exec_builtin(node *op, var *res)
 		break;
 
 	case B_ge:
-		awk_sub(an[0], as[1], getvar_i(av[2]), av[3], res, TRUE);
+		awk_sub(regex, as[1], getvar_i(av[2]), av[3], res, TRUE);
 		break;
 
 	case B_gs:
-		setvar_i(res, awk_sub(an[0], as[1], 0, av[2], av[2], FALSE));
+		setvar_i(res, awk_sub(regex, as[1], 0, av[2], av[2], FALSE));
 		break;
 
 	case B_su:
-		setvar_i(res, awk_sub(an[0], as[1], 1, av[2], av[2], FALSE));
+		setvar_i(res, awk_sub(regex, as[1], 1, av[2], av[2], FALSE));
 		break;
 	}
 
+	if (regex == &sreg)
+		regfree(regex);
 	nvfree(tmpvars, 4);
 #undef TMPVAR0
 #undef TMPVAR1
@@ -3194,6 +3239,9 @@ static var *evaluate(node *op, var *res)
 		case XC( OC_MATCH ):
 			debug_printf_eval("MATCH\n");
 			op1 = op->r.n;
+			/* Evaluation of regex can change or free L.v */
+			if (L.v != TMPVAR0 && args_may_clobber(op1))
+				L.s = getvar_s(copyvar(TMPVAR0, L.v));
  re_cont:
 			{
 				regex_t *re = as_regex(op1, &sreg);
