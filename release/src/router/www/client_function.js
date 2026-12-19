@@ -1923,10 +1923,41 @@ function removeIframeClick(iframeName, action) {
 }
 
 var all_list = new Array();//All
+var offline_list = new Array();//Offline
+var removedOfflineMacs = {}; //MACs removed from View List this session, do not resurrect on rebuild
+function getClientListSortCookie(_table) {
+	if(typeof cookie == "undefined" || typeof cookie.get != "function")
+		return null;
+	var _value = cookie.get("clientlist_sort_" + _table);
+	if(_value == null)
+		return null;
+	var _parts = _value.split(":");
+	var _index = parseInt(_parts[0], 10);
+	if(isNaN(_index) || _index < 2 || _index > 8)
+		return null;
+	if(_parts[1] != "increase" && _parts[1] != "decrease")
+		return null;
+	return {"index": _index, "method": _parts[1]};
+}
+function saveClientListSortCookie(_table, _index, _method) {
+	if(typeof cookie == "undefined" || typeof cookie.set != "function")
+		return;
+	cookie.set("clientlist_sort_" + _table, _index + ":" + _method, 365);
+}
+function restoreClientListSort(_table, _indexKey, _methodKey) {
+	var _saved = getClientListSortCookie(_table);
+	if(_saved != null) {
+		sorter[_indexKey] = _saved.index;
+		sorter[_methodKey] = _saved.method;
+	}
+}
 var sorter = {
-	"indexFlag" : 3 , // default sort is by IP
-	"all_index" : 3,
+	"indexFlag" : 2 , // default sort is by Clients Name
+	"all_index" : 2, // default sort is by Clients Name
 	"all_display" : true,
+	"offline_index" : 2, // default sort is by Clients Name, offline clients have no IP
+	"offline_display" : false,
+	"sortingMethod_offline" : "increase",
 	"sortingMethod" : "increase", 
 	"num_increase" : function(a, b) {
 		if(sorter.indexFlag == 3) { //IP
@@ -2015,12 +2046,21 @@ var sorter = {
 				sorter.wired_index = sorterClickIndex;
 				sorter.sortingMethod_wired = (sorter.sortingMethod_wired == "increase") ? "decrease" : "increase";
 				break;
+			case "offline" :
+				sorterLastIndex = sorter.offline_index;
+				sorter.offline_index = sorterClickIndex;
+				sorter.sortingMethod_offline = (sorter.sortingMethod_offline == "increase") ? "decrease" : "increase";
+				break;
 		}
 		if(clickItem.substr(0,2) == "wl" || isSupport("amas") && clickItem.substr(0,2) == "gn"){
 			sorterLastIndex = sorter[""+clickItem+"_index"];
 			sorter[""+clickItem+"_index"] = sorterClickIndex;
 			sorter["sortingMethod_"+clickItem+""] = (sorter["sortingMethod_"+clickItem+""] == "increase") ? "decrease" : "increase";
 		}
+		if(clickItem == "all")
+			saveClientListSortCookie("all", sorter.all_index, sorter.sortingMethod);
+		else if(clickItem == "wired" || clickItem == "offline" || clickItem.substr(0,2) == "wl" || clickItem.substr(0,2) == "gn")
+			saveClientListSortCookie(clickItem, sorter[""+clickItem+"_index"], sorter["sortingMethod_"+clickItem+""]);
 		obj.parentNode.childNodes[sorterLastIndex].style.boxShadow = "";
 	},
 	"drawBorder" : function(_arrayName) {
@@ -2036,6 +2076,10 @@ var sorter = {
 				clickIndex = sorter.wired_index;
 				clickSortingMethod = sorter.sortingMethod_wired;
 				break;
+			case "offline" :
+				clickIndex = sorter.offline_index;
+				clickSortingMethod = sorter.sortingMethod_offline;
+				break;
 		}
 		if(_arrayName.substr(0,2) == "wl" || isSupport("amas") && _arrayName.substr(0,2) == "gn"){
 			clickIndex = sorter[""+_arrayName.substr(0,3)+"_index"];
@@ -2043,17 +2087,23 @@ var sorter = {
 		}
 		var boxShadowTopCss = "0 1px 0 #FC0 inset";
 		var boxShadowBottomCss = "0 -1px 0 #FC0 inset";
+		var _titleObj = document.getElementById("tr_"+clickItem+"_title");
+		if(_titleObj == null || _titleObj.childNodes[clickIndex] == undefined)
+			return;
 		if(clickSortingMethod == "increase")
-			document.getElementById("tr_"+clickItem+"_title").childNodes[clickIndex].style.boxShadow = boxShadowTopCss;
+			_titleObj.childNodes[clickIndex].style.boxShadow = boxShadowTopCss;
 		else
-			document.getElementById("tr_"+clickItem+"_title").childNodes[clickIndex].style.boxShadow = boxShadowBottomCss;
+			_titleObj.childNodes[clickIndex].style.boxShadow = boxShadowBottomCss;
 	},
 	"doSorter" : function(_flag, _Method, _arrayName) {	
 		// update variables
 		sorter.indexFlag = _flag;
 		
 		// doSorter
-		if(clienlistViewMode == "All") {
+		if(_arrayName == "offline_list") {
+			eval(""+_arrayName+".sort(sorter."+_Method+"_"+sorter.sortingMethod_offline+");");
+		}
+		else if(clienlistViewMode == "All") {
 			eval(""+_arrayName+".sort(sorter."+_Method+"_"+sorter.sortingMethod+");");
 		}
 		else if(clienlistViewMode == "ByInterface") {
@@ -2084,28 +2134,33 @@ var sorter = {
 		return num;
 	}
 }
+restoreClientListSort("all", "all_index", "sortingMethod");
+restoreClientListSort("offline", "offline_index", "sortingMethod_offline");
 var wired_list = new Array();
 var wl_list = [];
 for(var index in isWL_map){
 	if(index == "0"){
-		sorter["wired_index"] = 3;
+		sorter["wired_index"] = 2;
 		sorter["wired_display"] = true;
 		sorter["sortingMethod_wired"] = "increase";
+		restoreClientListSort("wired", "wired_index", "sortingMethod_wired");
 	}
 	else{
 		wl_list["wl" + index + ""] = new Array();
-		sorter["wl" + index + "_index"] = 3;
+		sorter["wl" + index + "_index"] = 2;
 		sorter["wl" + index + "_display"] = true;
 		sorter["sortingMethod_wl" + index + ""] = "increase";
+		restoreClientListSort("wl" + index, "wl" + index + "_index", "sortingMethod_wl" + index);
 	}
 }
 if(isSupport("amas")){
 	var gn_list = [];
 	for(var i=1; i<multissid_count+1; i++){
 		gn_list["gn" + i + ""] = new Array();
-		sorter["gn" + i + "_index"] = 3;
+		sorter["gn" + i + "_index"] = 2;
 		sorter["gn" + i + "_display"] = true;
 		sorter["sortingMethod_gn" + i + ""] = "increase";
+		restoreClientListSort("gn" + i, "gn" + i + "_index", "sortingMethod_gn" + i);
 	}
 }
 
@@ -2126,11 +2181,73 @@ function show_clientlist_view_block() {
 }
 
 function closeClientListView() {
+	clearClientListTooltip();
 	fadeOut(document.getElementById("clientlist_viewlist_content"), 10, 0);
 }
 
 var clienlistViewMode = "All";
+var guestEnabledCache = null;
+function guestNetworkEnabled(_idx) {
+	if(typeof httpApi == "undefined" || typeof httpApi.nvramGet != "function")
+		return true;
+	if(guestEnabledCache == null) {
+		var _allKeys = [];
+		for(var _i = 1; _i < multissid_count + 1; _i++) {
+			for(var _band = 0; _band < wl_nband_title.length; _band++)
+				_allKeys.push("wl" + _band + "." + _i + "_bss_enabled");
+		}
+		var _ret = httpApi.nvramGet(_allKeys, 1);
+		guestEnabledCache = (_ret == undefined || _ret.isError) ? false : _ret;
+	}
+	if(guestEnabledCache == false)
+		return true;
+	for(var _band = 0; _band < wl_nband_title.length; _band++) {
+		if(guestEnabledCache["wl" + _band + "." + _idx + "_bss_enabled"] == "1")
+			return true;
+	}
+	return false;
+}
+var multifilterCache = null;
+function offlineInternetBlocked(_mac) {
+	if(typeof httpApi == "undefined" || typeof httpApi.nvramGet != "function")
+		return null;
+	if(multifilterCache == null) {
+		var _ret = httpApi.nvramGet(["MULTIFILTER_ENABLE", "MULTIFILTER_MAC", "MULTIFILTER_BLOCK_ALL", "MULTIFILTER_ALL"], 1);
+		multifilterCache = (_ret == undefined || _ret.isError) ? false : _ret;
+	}
+	if(multifilterCache == false)
+		return null;
+	if(multifilterCache.MULTIFILTER_BLOCK_ALL == "1")
+		return "block";
+	if(multifilterCache.MULTIFILTER_ALL != "1")
+		return "allow";
+	var _decodeList = function(_value) {
+		try {
+			return decodeURIComponent(_value || "").replace(/&#62/g, ">").replace(/&#60/g, "<").split(">");
+		}
+		catch(e) {
+			return [];
+		}
+	};
+	var _enableList = _decodeList(multifilterCache.MULTIFILTER_ENABLE);
+	var _macList = _decodeList(multifilterCache.MULTIFILTER_MAC);
+	for(var _i = 0; _i < _macList.length && _i < _enableList.length; _i++) {
+		if(_macList[_i].toUpperCase() == _mac.toUpperCase()) {
+			if(_enableList[_i] == "2")
+				return "block";
+			if(_enableList[_i] == "1")
+				return "time";
+		}
+	}
+	return "allow";
+}
+function clearClientListTooltip() {
+	if(typeof nd == "function")
+		nd();
+}
 function changeClientListViewMode() {
+	clearClientListTooltip();
+	sorter.offline_display = false;
 	if(clienlistViewMode == "All")
 		clienlistViewMode = "ByInterface";
 	else
@@ -2153,6 +2270,9 @@ function changeClientListViewMode() {
 
 var interval_clientlist_listview_update = null;
 function pop_clientlist_listview() {
+	clearClientListTooltip();
+	guestEnabledCache = null;
+	multifilterCache = null;
 	if(document.getElementById("clientlist_viewlist_content") != null) {
 		removeElement(document.getElementById("clientlist_viewlist_content"));
 	}
@@ -2207,17 +2327,25 @@ function exportClientListLog() {
 	ipStateExport["DHCP"] =  "Automatic IP";
 	ipStateExport["Manual"] =  "MAC-IP Binding";
 	var setArray = function(array) {
+		var _isOfflineList = (array === offline_list);
 		for(var i = 0; i < array.length; i += 1) {
 			tempArray = [];
-			tempArray[0] = (array[i][0] == 1) ? "Allow Internet access" : "Block Internet access";
+			if(_isOfflineList) {
+				var _exportBlocked = offlineInternetBlocked(array[i][4]);
+				tempArray[0] = (_exportBlocked == null) ? "-" : ((_exportBlocked == "block") ? "Block Internet access" : ((_exportBlocked == "time") ? "Time Scheduling" : "Allow Internet access"));
+			}
+			else
+				tempArray[0] = (array[i][0] == 1) ? "Allow Internet access" : "Block Internet access";
             tempArray[1] = `"${array[i][1].replace(",", "").replace(/[=@]/g, " ")}"`;
             tempArray[2] = `"${array[i][2].replace(/[=@]/g, " ")}"`;
 			tempArray[3] = array[i][3];
-			tempArray[4] = ipStateExport[clientList[array[i][4]].ipMethod];
+			tempArray[4] = (_isOfflineList) ? "Offline" : ipStateExport[clientList[array[i][4]].ipMethod];
 			tempArray[5] = array[i][4];
 			if(!(isSwMode('mb') || isSwMode('ew'))) {
 				var if_name = "";
-				if(array[i][9] == 0)
+				if(_isOfflineList)
+					if_name = "-";
+				else if(array[i][9] == 0)
 					if_name = "Wired";
 				else{
 					if(isSupport("amas") && array[i][13] != "")
@@ -2228,7 +2356,7 @@ function exportClientListLog() {
 				tempArray[6] = if_name;
 				tempArray[7] = (array[i][6] == "") ? "-" : array[i][6];
 				tempArray[8] = (array[i][7] == "") ? "-" : array[i][7];
-				tempArray[9] = (array[i][9] == 0) ? "-" : array[i][8];
+				tempArray[9] = (_isOfflineList || array[i][9] == 0) ? "-" : array[i][8];
 			}
 			else {
 				tempArray[6] = "Wired";
@@ -2242,6 +2370,7 @@ function exportClientListLog() {
 	switch (clienlistViewMode) {
 		case "All" :
 			setArray(all_list);
+			setArray(offline_list);
 			break;
 		case "ByInterface" :
 			$.each(isWL_map, function(index, value){
@@ -2300,6 +2429,7 @@ function sorterClientList() {
 	switch (clienlistViewMode) {
 		case "All" :
 			sorter.doSorter(sorter.all_index, indexMapType[sorter.all_index], 'all_list');
+			sorter.doSorter(sorter.offline_index, indexMapType[sorter.offline_index], 'offline_list');
 			break;
 		case "ByInterface" :
 			$.each(isWL_map, function(index, value){
@@ -2320,6 +2450,7 @@ function sorterClientList() {
 
 function create_clientlist_listview() {
 	all_list = [];
+	offline_list = [];
 	$.each(isWL_map, function(index, value){
 		if(index == "0")
 			wired_list = [];
@@ -2378,7 +2509,7 @@ function create_clientlist_listview() {
 	switch (clienlistViewMode) {
 		case "All" :
 			code += "<table width='100%' border='1' align='center' cellpadding='0' cellspacing='0' class='FormTable_table' style='margin-top:15px;'>";
-			code += "<thead><tr height='28px'><td id='td_all_list_title' colspan='" + wl_colspan + "'><#Clientlist_All_List#>";
+			code += "<thead><tr height='28px'><td id='td_all_list_title' colspan='" + wl_colspan + "'><#Clientlist_Online#>";
 			code += "<a id='all_expander'class='clientlist_expander' onclick='showHideContent(\"clientlist_all_list_Block\", this);'>[ <#Clientlist_Hide#> ]</a>";
 			code += "</td></tr></thead>";
 			code += "<tr id='tr_all_title' height='40px'>";
@@ -2446,6 +2577,8 @@ function create_clientlist_listview() {
 			}
 			if(isSupport("amas")){
 				for(var i=1; i<multissid_count+1; i++){
+					if(!guestNetworkEnabled(i))
+						continue;
 					code += "<table width='100%' border='1' align='center' cellpadding='0' cellspacing='0' class='FormTable_table' style='margin-top:15px;'>";
 					code += "<thead><tr height='23px'><td colspan='" + wl_colspan + "'><#Guest_Network#> - " + i;
 					code += "<a id='gn" + i + "_expander' class='clientlist_expander' onclick='showHideContent(\"clientlist_gn" + i + "_list_Block\", this);'>[ <#Clientlist_Hide#> ]</a>";
@@ -2469,6 +2602,28 @@ function create_clientlist_listview() {
 				}
 			}
 			break;
+	}
+	if(clienlistViewMode == "All") {
+		code += "<table width='100%' border='1' align='center' cellpadding='0' cellspacing='0' class='FormTable_table' style='margin-top:15px;'>";
+		code += "<thead><tr height='28px'><td colspan='" + wl_colspan + "'><#Clientlist_OffLine#>";
+		code += "<a id='offline_expander' class='clientlist_expander' onclick='showHideContent(\"clientlist_offline_list_Block\", this);'>[ <#Clientlist_Hide#> ]</a>";
+		code += "</td></tr></thead>";
+		code += "<tr id='tr_offline_title' height='40px'>";
+		code += "<th class='IE8HACK' width=" + obj_width[0] + "><#Internet#></th>";
+		code += "<th class='IE8HACK' width=" + obj_width[1] + "><#Client_Icon#></th>";
+		code += "<th width=" + obj_width[2] + " onclick='sorter.addBorder(this);sorter.doSorter(2, \"str\", \"offline_list\");' style='cursor:pointer;'><#ParentalCtrl_username#></th>";
+		code += "<th width=" + obj_width[3] + " onclick='sorter.addBorder(this);sorter.doSorter(3, \"num\", \"offline_list\");' style='cursor:pointer;'><#vpn_client_ip#></th>";
+		code += "<th width=" + obj_width[4] + " onclick='sorter.addBorder(this);sorter.doSorter(4, \"str\", \"offline_list\");' style='cursor:pointer;'><#ParentalCtrl_hwaddr#></th>";
+		if(!(isSwMode('mb') || isSwMode('ew')))
+			code += "<th width=" + obj_width[5] + "><#wan_interface#></th>";
+		if(stainfo_support && !(isSwMode('mb') || isSwMode('ew'))) {
+			code += "<th width=" + obj_width[6] + " title='The transmission rates of your wireless device'>Tx Rate (Mbps)</th>";/*untranslated*/
+			code += "<th width=" + obj_width[7] + " title='The receive rates of your wireless device'>Rx Rate (Mbps)</th>";/*untranslated*/
+			code += "<th width=" + obj_width[8] + "><#Access_Time#></th>";
+		}
+		code += "</tr>";
+		code += "</table>";
+		code += "<div id='clientlist_offline_list_Block'></div>";
 	}
 
 	if(!top.isIE8)
@@ -2522,6 +2677,18 @@ function create_clientlist_listview() {
 					break;
 			}
 		}
+		else if(!clientList[clientList[i]].amesh_isRe && clientList[clientList[i]].from != "manual" && !removedOfflineMacs[clientList[clientList[i]].mac.toUpperCase()]) {
+			var offlineDeviceTypeName = "Loading manufacturer..";
+			if((clientList[clientList[i]].vendor != "" && clientList[clientList[i]].vendor != undefined))
+				offlineDeviceTypeName = clientList[clientList[i]].vendor;
+			if((clientList[clientList[i]].dpiDevice != "" && clientList[clientList[i]].dpiDevice != undefined))
+				offlineDeviceTypeName = clientList[clientList[i]].dpiDevice;
+			var offlineClientName = (clientList[clientList[i]].nickName == "") ? clientList[clientList[i]].name : clientList[clientList[i]].nickName;
+			var offlineIp = (clientList[clientList[i]].ip == "offline" || clientList[clientList[i]].ip == "") ? "-" : clientList[clientList[i]].ip;
+			offline_list.push([clientList[clientList[i]].internetState, offlineDeviceTypeName, offlineClientName, offlineIp,
+				clientList[clientList[i]].mac, "", "", "", "00:00:00", clientList[clientList[i]].isWL, clientList[clientList[i]].vendor, clientList[clientList[i]].type,
+				clientList[clientList[i]].macRepeat, clientList[clientList[i]].isGN]);
+		}
 	}
 
 	if(clienlistViewMode == "All") {
@@ -2547,17 +2714,23 @@ function create_clientlist_listview() {
 		});
 		if(isSupport("amas")){
 			for(var i=1; i<multissid_count+1; i++){
-				if(!sorter["gn"+i+"_display"]){
+				if(!sorter["gn"+i+"_display"] && document.getElementById("clientlist_gn"+i+"_list_Block") != null){
 					document.getElementById("clientlist_gn"+i+"_list_Block").style.display = "none";
 					document.getElementById("gn"+i+"_expander").innerHTML = "[ <#Clientlist_Show#> ]";
 				}
 			}
 		}
 	}
+	if(!sorter.offline_display && document.getElementById("clientlist_offline_list_Block") != null){
+		document.getElementById("clientlist_offline_list_Block").style.display = "none";
+		document.getElementById("offline_expander").innerHTML = "[ <#Clientlist_Show#> ]";
+	}
 }
 
 var clientListViewMacUploadIcon = new Array();
 function drawClientListBlock(objID) {
+	if(objID == "offline_list" && !sorter.offline_display)
+		return;
 	var sortArray = "";
 	switch(objID) {
 		case "all_list" :
@@ -2565,6 +2738,9 @@ function drawClientListBlock(objID) {
 			break;
 		case "wired_list" :
 			sortArray = wired_list;
+			break;
+		case "offline_list" :
+			sortArray = offline_list;
 			break;
 	}
 	if(sortArray == "" && objID.substr(0,2) == "wl")
@@ -2642,6 +2818,18 @@ function drawClientListBlock(objID) {
 				}
 
 				clientListCode += "<td class='IE8HACK' width='" + obj_width[0] + "' align='center'>";
+				if(objID == "offline_list") {
+					var _offlineBlocked = offlineInternetBlocked(clientlist_sort[j].mac);
+					if(_offlineBlocked == null)
+						clientListCode += "-";
+					else if(_offlineBlocked == "block")
+						clientListCode += "<div class=internetBlock title=\"Block Internet access\" style=\"opacity:0.5;\"></div>";
+					else if(_offlineBlocked == "time")
+						clientListCode += "<div class=internetTimeLimits title=\"Time Scheduling\" style=\"opacity:0.5;\"></div>";
+					else
+						clientListCode += "<div class=internetAllow title=\"Allow Internet access\" style=\"opacity:0.5;\"></div>";
+				}
+				else
 				clientListCode += "<div class=" + internetStateCss + " title=\"" + internetStateTip + "\"></div>";
 				clientListCode += "</td>";
 
@@ -2687,17 +2875,30 @@ function drawClientListBlock(objID) {
 				clientListCode += "</td>";
 				var ipStyle = ('<% nvram_get("sw_mode"); %>' == "1") ? "line-height:16px;text-align:left;padding-left:10px;" : "line-height:16px;text-align:center;";
 				clientListCode += "<td width='" + obj_width[3] + "' style='" + ipStyle + "'>";
+				if(objID == "offline_list")
+					clientListCode += "<span style='display:inline-block;height:47px;line-height:47px;vertical-align:middle;'>" + clientlist_sort[j].ip + "</span>";
+				else
 				clientListCode += (clientList[clientlist_sort[j].mac].isWebServer) ? "<a class='link' href='http://"+clientlist_sort[j].ip+"' target='_blank'>"+clientlist_sort[j].ip+"</a>" : clientlist_sort[j].ip;
+				if(objID == "offline_list") {
+					clientListCode += '<div style="float:right;display:flex;align-items:center;height:47px;margin-right:5px;">';
+				}
 				if('<% nvram_get("sw_mode"); %>' == "1") {
-					clientListCode += '<span style="float:right;margin-top:-3px;margin-right:5px;" class="ipMethodTag" onmouseover="return overlib(\''
-					clientListCode += ipState[clientList[clientlist_sort[j].mac].ipMethod];
+					clientListCode += '<span style="' + ((objID == "offline_list") ? 'margin-right:5px;' : 'float:right;margin-top:-3px;margin-right:5px;') + '" class="ipMethodTag" onmouseover="return overlib(\''
+					clientListCode += (objID == "offline_list") ? ipState["OffLine"] : ipState[clientList[clientlist_sort[j].mac].ipMethod];
 					clientListCode += '\')" onmouseout="nd();">';
-					clientListCode += clientList[clientlist_sort[j].mac].ipMethod + '</span>';
+					clientListCode += ((objID == "offline_list") ? "<#Clientlist_OffLine#>" : clientList[clientlist_sort[j].mac].ipMethod) + '</span>';
+				}
+				if(objID == "offline_list") {
+					clientListCode += '<input class="remove_btn" type="button" onmouseover="offlineRemoveHover(this, true);return overlib(\'Remove this client\');" onmouseout="offlineRemoveHover(this, false);nd();" onclick="removeOfflineClientViewList(\'' + clientlist_sort[j].mac + '\');">';
+					clientListCode += '</div>';
 				}
 
 				clientListCode += "</td>";
 				clientListCode += "<td width='" + obj_width[4] + "'>"+clientlist_sort[j].mac+"</td>";
-				if(!(isSwMode('mb') || isSwMode('ew'))) {
+				if(!(isSwMode('mb') || isSwMode('ew')) && objID == "offline_list") {
+					clientListCode += "<td width='" + obj_width[5] + "' align='center'>-</td>";
+				}
+				else if(!(isSwMode('mb') || isSwMode('ew'))) {
 					var rssi_t = 0;
 					if(clientlist_sort[j].isWL == "0")
 						rssi_t = "wired";
@@ -2732,6 +2933,7 @@ function drawClientListBlock(objID) {
 			}
 		}
 		clientListCode += "</table>";
+		clearClientListTooltip();
 		document.getElementById("clientlist_" + objID + "_Block").innerHTML = clientListCode;
 	}
 }
@@ -2741,7 +2943,9 @@ function showHideContent(objnmae, thisObj) {
 		var state = document.getElementById(objnmae).style.display;
 		var clickItem = objnmae.split("_")[1];
 		if(state == "none") {
-			if(clienlistViewMode == "All")
+			if(clickItem == "offline")
+				sorter.offline_display = true;
+			else if(clienlistViewMode == "All")
 				sorter.all_display = true;
 			else {
 				if(clickItem == "wired")
@@ -2749,12 +2953,16 @@ function showHideContent(objnmae, thisObj) {
 				else
 					sorter["" + clickItem + "_display"] = true;
 			}
+			if(clickItem == "offline")
+				drawClientListBlock("offline_list");
 			slideFlag = true;
 			slideDown(objnmae, 200);
 			thisObj.innerHTML = "[ <#Clientlist_Hide#> ]";
 		}
 		else {
-			if(clienlistViewMode == "All")
+			if(clickItem == "offline")
+				sorter.offline_display = false;
+			else if(clienlistViewMode == "All")
 				sorter.all_display = false;
 			else {
 				if(clickItem == "wired")
@@ -2780,6 +2988,7 @@ function updateClientListView(){
 		success: function(response){
 			if(document.getElementById("clientlist_viewlist_content").style.display != "none") {
 				if((isJsonChanged(originData, originDataTmp) || originData.fromNetworkmapd == "") && !edit_client_name_flag && !slideFlag){
+					clearClientListTooltip();
 					create_clientlist_listview();
 					sorterClientList();
 					if(parent.show_client_status != undefined)
@@ -2947,6 +3156,61 @@ function saveClientName(index, type, mac) {
 	view_custom_name = originalCustomListArray.join('<');
 	document.view_clientlist_form.custom_clientlist.value = view_custom_name;
 	document.view_clientlist_form.submit();
+}
+
+function offlineRemoveHover(_obj, _on) {
+	var _row = _obj;
+	while(_row != null && _row.tagName != "TR")
+		_row = _row.parentNode;
+	if(_row != null)
+		_row.style.backgroundColor = _on ? "#444f53" : "";
+}
+function removeOfflineClientViewList(_mac) {
+	_mac = _mac.toUpperCase();
+	removedOfflineMacs[_mac] = true;
+	if(document.getElementById("remove_nmpclientlist_form") != null) {
+		removeElement(document.getElementById("remove_nmpclientlist_form"));
+	}
+	var formHTML = "";
+	var formObj = document.createElement("form");
+	document.body.appendChild(formObj);
+	formObj.method = "POST";
+	formObj.setAttribute("id","remove_nmpclientlist_form");
+	formObj.setAttribute("name","remove_nmpclientlist_form");
+	formObj.action = "/deleteOfflineClient.cgi";
+	formObj.target = "hidden_frame";
+	formHTML += '<input type="hidden" name="modified" value="0">';
+	formHTML += '<input type="hidden" name="flag" value="">';
+	formHTML += '<input type="hidden" name="action_mode" value="">';
+	formHTML += '<input type="hidden" name="action_script" value="">';
+	formHTML += '<input type="hidden" name="action_wait" value="1">';
+	formHTML += '<input type="hidden" name="delete_offline_client" value="">';
+	formObj.innerHTML = formHTML;
+	document.remove_nmpclientlist_form.delete_offline_client.value = _mac;
+	document.remove_nmpclientlist_form.submit();
+	for(var i = offline_list.length - 1; i >= 0; i--) {
+		if(offline_list[i][4].toUpperCase() == _mac)
+			offline_list.splice(i, 1);
+	}
+	for(var _clientMac in clientList) {
+		if(_clientMac.toUpperCase() == _mac)
+			delete clientList[_clientMac];
+	}
+	var _cleanOrigin = function(_src) {
+		if(_src != undefined && _src.length > 0 && _src[0].maclist != undefined) {
+			for(var i = _src[0].maclist.length - 1; i >= 0; i--) {
+				var _originMac = _src[0].maclist[i];
+				if(_originMac.toUpperCase() == _mac) {
+					delete _src[0][_originMac];
+					_src[0].maclist.splice(i, 1);
+				}
+			}
+		}
+	};
+	_cleanOrigin(originData.nmpClient);
+	_cleanOrigin(originData.fromNetworkmapd);
+	clearClientListTooltip();
+	drawClientListBlock("offline_list");
 }
 
 function removeClient(_mac, _controlObj, _controlPanel) {
