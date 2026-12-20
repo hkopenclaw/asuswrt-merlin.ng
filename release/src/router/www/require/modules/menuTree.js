@@ -263,6 +263,7 @@ define(function(){
 					{url: "Advanced_VPNClient_Content.asp", tabName: (vpn_fusion_support) ? "<#VPN_Fusion#>" : "<#vpnc_title#>"},
 					{url: "Advanced_VPN_IPSec.asp", tabName: "IPSec"},	/* TODO: merge into VPNClient */
 					{url: "Advanced_TOR_Content.asp", tabName: "TOR"},
+					{url: "Advanced_Tailscale_Content.asp", tabName: "Tailscale"},
 					{url: "Advanced_Instant_Guard.asp", tabName: "<#Instant_Guard_title#>"},
 					{url: "NULL", tabName: "__INHERIT__"}
 				]
@@ -582,6 +583,10 @@ define(function(){
 
 				if(!tor_support){
 					retArray.push("Advanced_TOR_Content.asp");
+				}
+
+				if('<% nvram_get("tailscale_support"); %>' != '1'){
+					retArray.push("Advanced_Tailscale_Content.asp");
 				}
 
 				if(!dsl_support) {
