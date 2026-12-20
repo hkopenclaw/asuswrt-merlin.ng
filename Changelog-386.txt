@@ -1,6 +1,48 @@
 Asuswrt-Merlin Changelog
 ========================
 
+386.14_11 (20-Dec-2026) - UNOFFICIAL custom build
+  - NOTE: This is NOT an official Asuswrt-Merlin release.
+          It is an unofficial build based on 386.14_2, with
+          security updates and selected feature backports.
+  - UPDATED: curl to 8.24.0.
+  - FIXED: DHCP hostnames are stripped of special
+           characters before they can reach the Wireless
+           Log page script (stored XSS).
+  - FIXED: jffsupload.cgi now checks the Referer header.
+  - FIXED: IPv6 DNS server validation in start_dnsmasq(),
+           route_exist() sscanf field count, and
+           inet_pton() return code checks.
+  - FIXED: DDNS no longer retries every 30 seconds with
+           an invalid hostname, and DDNS JSON error
+           handling is restored.
+  - FIXED: duplicated DNSSEC support and dnsmasq config
+           blocks removed; duplicated OPT_LAST definition
+           removed.
+  - FIXED: libdisk rejects illegal folder names, the
+           folder list cache self-heals, and mkdir,
+           WebDAV regex and smb.conf generation are
+           hardened.
+  - FIXED: System Information memory Available row on
+           old kernels, and firmware check for two-digit
+           extendno.
+  - CHANGED: VPN Status page reworked with WireGuard
+             support; only running services are shown and
+             the page auto-refreshes every 2 seconds.
+  - CHANGED: Network Map View List gains an offline
+             client list with remove support, sort order
+             is remembered in cookies, and the default
+             sort is by client name.
+  - CHANGED: Tailscale settings page added under the
+             VPN tab.
+  - CHANGED: Internet Traffic gauge selector gains a
+             Default option restoring the stock dynamic
+             scaling; other options show rates in Mbps.
+  - CHANGED: TxPower changes apply with a wireless
+             restart instead of a reboot.
+  - CHANGED: www pages aligned with the standard
+             FormTitle layout.
+
 386.14_10 (08-Dec-2026) - UNOFFICIAL custom build
   - NOTE: This is NOT an official Asuswrt-Merlin release.
           It is an unofficial build based on 386.14_2, with
