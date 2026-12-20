@@ -56,15 +56,24 @@ function get_wan_link_speed_mbps(){
 
 function get_traffic_max_setting(){
 	var val = window.localStorage.getItem("netTrafficMax");
-	if(val == "auto" || val == "10" || val == "100" || val == "200" || val == "500" || val == "1000")
+	if(val == "default" || val == "auto" || val == "10" || val == "100" || val == "200" || val == "500" || val == "1000")
 		return val;
-	return "auto";
+	return "default";
 }
 
 function apply_traffic_max(){
 	var setting = get_traffic_max_setting();
 	var mbps = 0;
-	if(setting == "auto"){
+	if(setting == "default"){
+		if (qos_enable > 0 && qos_ibw > 0 && qos_obw > 0) {
+			max_rx = qos_ibw * 1024 / 8;
+			max_tx = qos_obw * 1024 / 8;
+		} else {
+			max_rx = 100 * 1024;
+			max_tx = 100 * 1024;
+		}
+	}
+	else if(setting == "auto"){
 		mbps = get_wan_link_speed_mbps();
 		if(mbps > 0){
 			max_rx = mbps * 1024 * 1024 / 8;
@@ -361,8 +370,14 @@ function update_traffic() {
 		$("#rx_quantification").html(adjust_unit(diff_rx));
 		$("#tx_quantification").html(adjust_unit(diff_tx));
 
+		if (get_traffic_max_setting() == "default" && diff_rx > max_rx)
+			max_rx = diff_rx;
+
 		used_percentage = Math.min(100, Math.round((diff_rx/max_rx)*100));
 		$("#rx_bar").css("width", used_percentage +"%");
+
+		if (get_traffic_max_setting() == "default" && diff_tx > max_tx)
+			max_tx = diff_tx;
 
 		used_percentage = Math.min(100, Math.round((diff_tx/max_tx)*100));
 		$("#tx_bar").css("width", used_percentage +"%");
@@ -373,6 +388,9 @@ function update_traffic() {
 }
 
 function adjust_unit(value) {
+	if (get_traffic_max_setting() != "default") {
+		return (value * 8 / 1024 / 1024).toFixed(2) + " Mbps";
+	}
 	value = value / 1024;
 	unit = " KB/s";
 
@@ -555,7 +573,7 @@ function genRAMElement(){
 }
 
 function genNETelement() {
-	var code = '<div class="division-block" style="display:flex; justify-content:space-between; align-items:center;"><span>Internet Traffic</span><select id="traffic_max_select" class="input_option" title="Auto uses the WAN port link speed as the gauge maximum (hardware link speed, not the ISP plan speed). Select a value to match the plan speed." onchange="set_traffic_max(this.value);"><option value="auto">Auto</option><option value="10">10 Mbps</option><option value="100">100 Mbps</option><option value="200">200 Mbps</option><option value="500">500 Mbps</option><option value="1000">1 Gbps</option></select></div>';
+	var code = '<div class="division-block" style="display:flex; justify-content:space-between; align-items:center;"><span>Internet Traffic</span><select id="traffic_max_select" class="input_option" title="Auto uses the WAN port link speed as the gauge maximum (hardware link speed, not the ISP plan speed). Select a value to match the plan speed." onchange="set_traffic_max(this.value);"><option value="default">Default</option><option value="auto">Auto</option><option value="10">10 Mbps</option><option value="100">100 Mbps</option><option value="200">200 Mbps</option><option value="500">500 Mbps</option><option value="1000">1 Gbps</option></select></div>';
 	code += '<div>';
 	code += '<div>';
 	code += '<div class="display-flex flex-a-center info-block">';
