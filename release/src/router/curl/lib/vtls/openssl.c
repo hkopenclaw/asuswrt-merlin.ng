@@ -90,8 +90,8 @@
 #    error "LibreSSL 3.4.1 or greater required"
 #  endif
 #elif !defined(HAVE_BORINGSSL_LIKE)
-#  if OPENSSL_VERSION_NUMBER < 0x10101000L
-#    error "OpenSSL 1.1.1 or later required"
+#  ifndef HAVE_OPENSSL3 /* 2021-09-07 */
+#    error "OpenSSL 3.0.0 or greater required"
 #  endif
 #endif
 
@@ -5487,9 +5487,9 @@ size_t Curl_ossl_version(char *buffer, size_t size)
 #else
   return curl_msnprintf(buffer, size, OSSL_PACKAGE);
 #endif
-#else /* OpenSSL */
+#else /* OpenSSL 3+ */
   return curl_msnprintf(buffer, size, "%s/%s",
-                        OSSL_PACKAGE, OpenSSL_version(OPENSSL_VERSION));
+                        OSSL_PACKAGE, OpenSSL_version(OPENSSL_VERSION_STRING));
 #endif
 }
 

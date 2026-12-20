@@ -278,7 +278,7 @@ if test "x$OPT_OPENSSL" != "xno"; then
     ])
 
     if test "$ssl_msg" = 'OpenSSL'; then
-      AC_MSG_CHECKING([for OpenSSL >= v3])
+      AC_MSG_CHECKING([for OpenSSL >= 3])
       AC_COMPILE_IFELSE([
         AC_LANG_PROGRAM([[
           #include <openssl/opensslv.h>
@@ -289,11 +289,8 @@ if test "x$OPT_OPENSSL" != "xno"; then
           #error older than 3
           #endif
         ]])
-      ],[
-        AC_MSG_RESULT([yes])
-      ],[
-        AC_MSG_RESULT([no])
-        AC_MSG_WARN([OpenSSL 3.0.0 or upper recommended; continuing with the detected OpenSSL version.])
+      ],[],[
+        AC_MSG_ERROR([OpenSSL 3.0.0 or greater required])
       ])
     fi
   fi

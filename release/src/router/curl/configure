@@ -28034,8 +28034,8 @@ fi
 rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
 
     if test "$ssl_msg" = 'OpenSSL'; then
-      { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for OpenSSL >= v3" >&5
-    printf %s "checking for OpenSSL >= v3... " >&6; }
+      { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for OpenSSL >= 3" >&5
+printf %s "checking for OpenSSL >= 3... " >&6; }
       cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
@@ -28058,14 +28058,9 @@ _ACEOF
 if ac_fn_c_try_compile "$LINENO"
 then :
 
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
-printf "%s\n" "yes" >&6; }
 else $as_nop
 
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
-printf "%s\n" "no" >&6; }
-  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: OpenSSL 3.0.0 or upper recommended; continuing with the detected OpenSSL version." >&5
-printf "%s\n" "$as_me: WARNING: OpenSSL 3.0.0 or upper recommended; continuing with the detected OpenSSL version." >&2; }
+        as_fn_error $? "OpenSSL 3.0.0 or greater required" "$LINENO" 5
 
 fi
 rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
