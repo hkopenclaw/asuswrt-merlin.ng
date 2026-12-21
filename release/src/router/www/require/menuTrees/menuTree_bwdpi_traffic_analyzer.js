@@ -172,13 +172,13 @@ define(function(){
 					{url: "APP_Installation.asp", tabName: "__HIDE__"},
 					{url: "aidisk.asp", tabName: "__INHERIT__"},
 					{url: "mediaserver.asp", tabName: "<#UPnPMediaServer#>"},
-					{url: "Advanced_AiDisk_samba.asp", tabName: "<#menu5_4_1#>".concat(WebDav_support?" / <#Cloud_Disk#>":"")},
+					{url: "Advanced_AiDisk_samba.asp", tabName: "Samba"},
 					{url: "Advanced_AiDisk_NFS.asp", tabName: "NFS Exports"},
 					{url: "Advanced_AiDisk_ftp.asp", tabName: "<#menu5_4_2#>"},
-					{url: "PrinterServer.asp", tabName: "__INHERIT__"},
+					{url: "PrinterServer.asp", tabName: "Printer Server"},
 					{url: "Advanced_Modem_Content.asp", tabName: "__INHERIT__"},
-					{url: "Advanced_TimeMachine.asp", tabName: "__INHERIT__"},
-					{url: "fileflex.asp", tabName: "__INHERIT__"},
+					{url: "Advanced_TimeMachine.asp", tabName: "Time Machine"},
+					{url: "fileflex.asp", tabName: "FileFlex"},
 					{url: "NULL", tabName: "__INHERIT__"}
 				] 
 			},
