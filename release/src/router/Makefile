@@ -3114,7 +3114,7 @@ else
 export PRIORITY_CHACHA = -DOPENSSL_PREFER_CHACHA_OVER_GCM
 endif
 openssl-3.5/Makefile: openssl-3.5/include/openssl/configuration.h.in
-	cd openssl-3.5 && ./Configure $(if $(RTCONFIG_DSL_TCLINUX),linux-bcmarm,$(HOSTCONFIG)) --prefix=/usr --libdir=lib --openssldir=/etc/ssl --cross-compile-prefix=' ' \
+	cd openssl-3.5 && ./Configure $(if $(filter arm-uclibc,$(PLATFORM_ARCH)),linux-bcmarm,$(HOSTCONFIG)) --prefix=/usr --libdir=lib --openssldir=/etc/ssl --cross-compile-prefix=' ' \
 		-Os -std=gnu99 -ffunction-sections -fdata-sections -Wl,--gc-sections \
 		$(NETWORK_DAEMON_HARDEN_CFLAGS) $(NETWORK_DAEMON_HARDEN_LDFLAGS) \
 		shared no-async no-tests no-docs no-aria no-sm2 no-sm3 no-sm4 no-err \
