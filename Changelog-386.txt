@@ -34,7 +34,10 @@ Asuswrt-Merlin Changelog
              is remembered in cookies, and the default
              sort is by client name.
   - CHANGED: Tailscale settings page added under the
-             VPN tab.
+             VPN tab. Requires Tailscale installed via
+             Entware, and the page only appears when
+             tailscale_support is set in NVRAM
+             (nvram set tailscale_support=1).
   - CHANGED: Internet Traffic gauge selector gains a
              Default option restoring the stock dynamic
              scaling; other options show rates in Mbps.
