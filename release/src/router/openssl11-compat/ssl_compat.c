@@ -117,40 +117,30 @@ static void reject_unsafe_openssl_env(void)
 
 static void *ssl_sym(void **slot, const char *name);
 
-static void validate_ssl_handle(void *ssl_handle, void *crypto_handle)
+/*
+ * Probe the version on the libcrypto handle only.  OpenSSL_version_num is
+ * a libcrypto symbol; probing it through the libssl handle relies on
+ * dlsym() searching the handle's dependencies, which glibc does but
+ * uClibc does not.  On uClibc that probe always fails, and because this
+ * runs from the shim constructor it _Exit(127)s every consumer,
+ * including rc as PID 1.
+ */
+static void validate_crypto_handle(void *crypto_handle)
 {
 	typedef unsigned long (*version_fn_t)(void);
 	version_fn_t version_fn;
-	version_fn_t crypto_version_fn;
-	version_fn_t ssl_version_fn;
 	const char *err;
 	unsigned long version;
 
 	dlerror();
-	version_fn = (version_fn_t)dlsym(ssl_handle, "OpenSSL_version_num");
+	version_fn = (version_fn_t)dlsym(crypto_handle, "OpenSSL_version_num");
 	err = dlerror();
 	if (err != NULL || version_fn == NULL)
-		compat_fatal("missing libssl.so.3 version probe", err);
+		compat_fatal("missing libcrypto.so.3 version probe", err);
 
 	version = version_fn();
 	if ((version >> 28) != 3)
-		compat_fatal("unexpected libssl.so.3 major version", "expected OpenSSL 3.x");
-
-	dlerror();
-	crypto_version_fn = (version_fn_t)dlsym(crypto_handle, "OpenSSL_version_num");
-	err = dlerror();
-	if (err != NULL || crypto_version_fn == NULL)
-		compat_fatal("missing libcrypto.so.3 version probe", err);
-
-	dlerror();
-	ssl_version_fn = (version_fn_t)dlsym(ssl_handle, "OpenSSL_version_num");
-	err = dlerror();
-	if (err != NULL || ssl_version_fn == NULL)
-		compat_fatal("missing libcrypto dependency probe from libssl.so.3", err);
-
-	if ((void *)crypto_version_fn != (void *)ssl_version_fn)
-		compat_fatal("libssl.so.3 resolved against an unexpected libcrypto.so.3 instance",
-			     LIBCRYPTO_REAL_PATH);
+		compat_fatal("unexpected libcrypto.so.3 major version", "expected OpenSSL 3.x");
 }
 
 static void *ssl_handle(void)
@@ -174,7 +164,7 @@ static void *ssl_handle(void)
 	if (loaded == NULL)
 		compat_fatal("dlopen(libssl.so.3) failed", dlerror());
 
-	validate_ssl_handle(loaded, crypto_handle);
+	validate_crypto_handle(crypto_handle);
 	/* libssl.so.3 retains its dependency reference; release our validation
 	 * reference before publishing or discarding the SSL handle. */
 	dlclose(crypto_handle);
