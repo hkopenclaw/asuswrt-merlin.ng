@@ -4136,10 +4136,6 @@ define BusyboxOptions
 			fi; \
 		fi; \
 		if [ "$(NO_MKTOOLS)" != "y" ]; then \
-			if [ "$(E2FSPROGS)" != "y" ]; then \
-				sed -i "/CONFIG_MKE2FS/d" $(1); \
-				echo "CONFIG_MKE2FS=y" >>$(1); \
-			fi; \
 			sed -i "/CONFIG_FDISK/d" $(1); \
 			echo "CONFIG_FDISK=y" >>$(1); \
 			sed -i "/CONFIG_FEATURE_FDISK_WRITABLE/d" $(1); \
@@ -4390,10 +4386,10 @@ define BusyboxOptions
 		echo "# CONFIG_WGET is not set" >>$(1); \
 	fi;
 	if [ "$(HND_ROUTER)" = "y" ]; then \
-		sed -i "/CONFIG_FEATURE_BASH_IS_ASH/d" $(1); \
-		echo "CONFIG_FEATURE_BASH_IS_ASH=y" >>$(1); \
-		sed -i "/CONFIG_FEATURE_BASH_IS_NONE/d" $(1); \
-		echo "# CONFIG_FEATURE_BASH_IS_NONE is not set" >>$(1); \
+		sed -i "/CONFIG_BASH_IS_ASH/d" $(1); \
+		echo "CONFIG_BASH_IS_ASH=y" >>$(1); \
+		sed -i "/CONFIG_BASH_IS_NONE/d" $(1); \
+		echo "# CONFIG_BASH_IS_NONE is not set" >>$(1); \
 		sed -i "/CONFIG_SPLIT/d" $(1); \
 		echo "CONFIG_SPLIT=y" >>$(1); \
 	fi;
@@ -4402,10 +4398,6 @@ define BusyboxOptions
 		echo "CONFIG_IPCRM=y" >>$(1); \
 		sed -i "/CONFIG_IPCS/d" $(1); \
 		echo "CONFIG_IPCS=y" >>$(1); \
-	fi;
-	if [ "$(NTPD)" = "y" ]; then \
-		sed -i "/CONFIG_FEATURE_NTPD_NTP_ALIAS/d" $(1); \
-		echo "CONFIG_FEATURE_NTPD_NTP_ALIAS=y" >>$(1); \
 	fi;
 	if [ "$(RSYSLOGD)" = "y" ]; then \
 		sed -i "/CONFIG_FEATURE_SYSLOG/d" $(1); \
