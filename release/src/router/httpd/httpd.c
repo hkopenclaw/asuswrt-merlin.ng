@@ -1859,7 +1859,7 @@ void http_logout(uaddr *uip, char *cookies, int fromapp_flag)
 		nvram_set("login_ip", ""); /* IPv6 compat */
 		nvram_set("login_ip_str", "");
 		nvram_set("login_timestamp", "");
-		memset(referer_host, 0, sizeof(referer_host));
+		//memset(referer_host, 0, sizeof(referer_host));
 		delete_logout_from_list(cookies);
 // 2008.03 James. {
 		if (change_passwd == 1) {
