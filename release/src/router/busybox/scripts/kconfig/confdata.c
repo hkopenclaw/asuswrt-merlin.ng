@@ -589,10 +589,10 @@ int conf_write(const char *name)
 	if (!name || basename != conf_def_filename) {
 		if (!name)
 			name = conf_def_filename;
-		snprintf(tmpname, sizeof(tmpname)-1, "%s.old", name);
+		sprintf(tmpname, "%s.old", name);
 		rename(name, tmpname);
 	}
-	snprintf(tmpname, sizeof(tmpname)-1, "%s%s", dirname, basename);
+	sprintf(tmpname, "%s%s", dirname, basename);
 	if (rename(newname, tmpname))
 		return 1;
 

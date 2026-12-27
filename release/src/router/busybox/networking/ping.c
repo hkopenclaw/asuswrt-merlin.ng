@@ -1007,12 +1007,12 @@ static int common_ping_main(int opt, char **argv)
 			bb_show_usage();
 	}
 	if (G.deadline_us) {
-		unsigned d = G.deadline_us < INT_MAX / 1000000 ? G.deadline_us : INT_MAX / 1000000;
+		unsigned d = G.deadline_us < INT_MAX/1000000 ? G.deadline_us : INT_MAX/1000000;
 		G.deadline_us = 1 | ((d * 1000000) + monotonic_us());
 	}
 	interval = parse_duration_str(str_i);
-	if (interval > INT_MAX / 1000000)
-		interval = INT_MAX / 1000000;
+	if (interval > INT_MAX/1000000)
+		interval = INT_MAX/1000000;
 	G.interval_us = interval * 1000000;
 
 	myid = (uint16_t) getpid();

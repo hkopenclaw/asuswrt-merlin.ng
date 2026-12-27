@@ -846,7 +846,6 @@ static void timestamp_and_log(int pri, char *msg, int len)
 	if (len >= 16 && msg[3] == ' ' && msg[6] == ' '
 	 && msg[9] == ':' && msg[12] == ':' && msg[15] == ' '
 	) {
-		/* use message timestamp */
 		timestamp = msg;
 		now = 0;
 		msg += 16;
