@@ -259,13 +259,35 @@ ej_get_upnp_array(int eid, webs_t wp, int argc, char_t **argv)
 	{
 		desc[0] = '\0';
 
+		/* miniupnpd 2.3.12+ lease file inserts a remote host field
+		 * (possibly empty) after the external port:
+		 * PROTO:eport:rhost:iaddr:iport:timestamp:desc
+		 * Try the old format first, then the new one with an empty
+		 * and with a present remote host. */
 		if (sscanf(line,
 			"%3[A-Z]:"
 			"%5[0-9]:"
 			"%15[0-9.]:"
 			"%5[0-9]:"
 			"%14[0-9]:"
-			"%199[^\n]",
+			"%199[^\r\n]",
+			proto, eport, iaddr, iport, timestamp, desc) < 5 &&
+		    sscanf(line,
+			"%3[A-Z]:"
+			"%5[0-9]::"
+			"%15[0-9.]:"
+			"%5[0-9]:"
+			"%14[0-9]:"
+			"%199[^\r\n]",
+			proto, eport, iaddr, iport, timestamp, desc) < 5 &&
+		    sscanf(line,
+			"%3[A-Z]:"
+			"%5[0-9]:"
+			"%*[^:]:"
+			"%15[0-9.]:"
+			"%5[0-9]:"
+			"%14[0-9]:"
+			"%199[^\r\n]",
 			proto, eport, iaddr, iport, timestamp, desc) < 5) continue;
 
 		replace_chars(desc, "<>&", '_');
