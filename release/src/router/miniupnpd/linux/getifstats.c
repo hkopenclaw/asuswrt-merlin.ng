@@ -10,6 +10,7 @@
 #include <syslog.h>
 #include <string.h>
 #include <time.h>
+#include <stdint.h>
 
 #include "config.h"
 #include "../getifstats.h"
