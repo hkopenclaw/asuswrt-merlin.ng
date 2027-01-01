@@ -1,6 +1,89 @@
 Asuswrt-Merlin Changelog
 ========================
 
+386.15 (1-Jan-2027) - UNOFFICIAL custom build
+
+  - NOTE: This is NOT an official Asuswrt-Merlin release.
+          It is an unofficial build based on 386.14_2, with
+          security updates and selected feature backports.
+
+  - UPDATED: OpenSSL to 3.5.10.
+
+         To work around closed source components linked
+         against OpenSSL 1.1.1, a shim was developed to
+         pretend being the openssl 1.1.1 library,
+         redirecting calls to the actual 3.5.x library.
+         (RSDNTWK)
+
+  - UPDATED: BusyBox to 1.36.1.  DHCP hostname and domain
+             options are now validated before reaching
+             the script environment.
+
+  - UPDATED: Dropbear to 2026.95, which fixes
+             CVE-2026-146431.
+
+             To upgrade your ECDSA P256 host key to P384,
+             run the following over SSH:
+
+             rm /jffs/.ssh/dropbear_ecdsa* && service restart_sshd
+
+             This will cause your SSH session to be closed.
+
+  - UPDATED: miniupnpd to 2.3.14.  The webui UPnP lease
+             parser was updated for the new lease format,
+             so active UPnP forwards still show on the
+             Port Forwarding page.
+
+  - CHANGED: Removed emSign ECC Root CA - G1 signing cert
+             from the CA bundle.
+
+  - CHANGED: Enabled the sha256sum applet in busybox for
+             all models.
+
+  - CHANGED: Optimized WireGuard server status polling
+             on the webui
+
+  - CHANGED: USB Application now shows all seven tabs
+             (Samba, Printer Server, Time Machine and
+             FileFlex included).
+
+  - FIXED: Multiple CVEs in BusyBox: CVE-2022-48174,
+           CVE-2023-39810, CVE-2023-42363, CVE-2023-42364,
+           CVE-2023-42365, CVE-2023-42366, CVE-2024-58251,
+           CVE-2025-46394, CVE-2026-92205, CVE-2026-26157,
+           CVE-2026-26158, CVE-2026-38752, CVE-2026-38753,
+           CVE-2026-38754, CVE-2026-38755,
+           CVE-2026-108119 and CVE-2026-136411.
+
+  - FIXED: CVE-2020-12762 in json-c.
+
+  - FIXED: Webui sessions would lose client and traffic
+           data after a request from another IP address
+           cleared referer_host while the original
+           session token stayed valid.
+
+  - FIXED: Asus DDNS requests, including the
+           Authorization header, were logged to syslog
+           at warning level.  They are now only logged
+           when DDNS debug logging is enabled.
+
+  - FIXED: httpd CGI parameter parsing could be tricked
+           by an embedded %00 into parsing leftover bytes
+           as a new parameter, and a short-URL check read
+           before the buffer.
+
+  - FIXED: TLS 1.2 renegotiation was not being disabled in
+           httpd (jackedgar)
+
+  - FIXED: Memory leak in lldpd.
+
+  - FIXED: Shipped webui variants were out of sync with
+           the base pages: the Tailscale menu entry and
+           the TxPower wireless-restart shortcut were
+           missing, and the ParentalControl and Analysis
+           pages lacked the unfold icons and Yandex/VK
+           ping target names.
+
 386.14_11 (20-Dec-2026) - UNOFFICIAL custom build
   - NOTE: This is NOT an official Asuswrt-Merlin release.
           It is an unofficial build based on 386.14_2, with
